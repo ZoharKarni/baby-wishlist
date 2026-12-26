@@ -24,7 +24,7 @@
       font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
       max-width: 800px;
       margin: 0 auto;
-      padding: 28px 16px 150px;
+      padding: 28px 16px 165px;
       color: var(--ink);
       background:
         radial-gradient(circle at 12% 8%, rgba(198, 156, 83, 0.14), transparent 36%),
@@ -38,16 +38,13 @@
       border: 1px solid var(--border);
       border-radius: 22px;
       padding: 26px 24px;
-      margin-bottom: 22px;
+      margin-bottom: 18px;
       box-shadow: var(--shadow);
-      position: relative;
-      overflow: hidden;
     }
 
     .pill {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
       background: rgba(198, 156, 83, 0.16);
       color: #7d5b1e;
       border: 1px solid rgba(198, 156, 83, 0.35);
@@ -61,24 +58,58 @@
     h1 {
       margin: 0 0 10px;
       font-size: 1.85rem;
-      letter-spacing: -0.02em;
       color: var(--sage-dark);
     }
 
-    .hero p {
-      margin: 0 0 8px;
-      color: var(--muted);
+    .hero p { margin: 0 0 8px; color: var(--muted); }
+    .signoff { margin: 12px 0 0; font-weight: 600; color: var(--sage); }
+
+    .filters {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
     }
 
-    .signoff {
-      margin: 12px 0 0;
+    .filter-btn {
+      background: #fff;
+      color: var(--ink);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 0.9rem;
       font-weight: 600;
-      color: var(--sage);
+      cursor: pointer;
+    }
+
+    .filter-btn.active {
+      background: var(--sage);
+      color: #fff;
+      border-color: var(--sage);
+    }
+
+    .cat-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 22px 0 10px;
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--sage-dark);
+    }
+
+    .cat-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 999px;
+      background: var(--cat-color, var(--sage));
+      flex-shrink: 0;
     }
 
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
+      border-right: 5px solid var(--cat-color, var(--sage));
       border-radius: 18px;
       padding: 16px 18px;
       margin-bottom: 12px;
@@ -87,12 +118,6 @@
       justify-content: space-between;
       align-items: center;
       box-shadow: 0 4px 14px rgba(37, 43, 39, 0.04);
-      transition: transform 0.15s ease, border-color 0.15s ease;
-    }
-
-    .card:hover:not(.taken) {
-      transform: translateY(-1px);
-      border-color: rgba(198, 156, 83, 0.65);
     }
 
     .card.taken {
@@ -101,12 +126,7 @@
       box-shadow: none;
     }
 
-    .item-title {
-      font-size: 1.06rem;
-      font-weight: 700;
-      color: var(--ink);
-    }
-
+    .item-title { font-size: 1.06rem; font-weight: 700; color: var(--ink); }
     .item-link {
       display: inline-block;
       margin-top: 4px;
@@ -115,17 +135,7 @@
       text-decoration: none;
       border-bottom: 1px dashed rgba(47, 93, 75, 0.45);
     }
-
-    .item-link:hover {
-      color: var(--sage-dark);
-      border-bottom-style: solid;
-    }
-
-    .meta {
-      font-size: 0.9rem;
-      color: var(--muted);
-      margin-top: 5px;
-    }
+    .meta { font-size: 0.9rem; color: var(--muted); margin-top: 5px; }
 
     .badge {
       display: inline-block;
@@ -138,20 +148,49 @@
       white-space: nowrap;
     }
 
-    .controls {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-shrink: 0;
-    }
+    .controls { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
 
-    input[type="number"] {
-      width: 68px;
-      padding: 7px 8px;
+    input[type="number"], input[type="text"] {
+      padding: 8px 11px;
       border-radius: 10px;
       border: 1px solid #d5cec0;
       background: #fff;
       font-size: 0.95rem;
+    }
+    input[type="number"] { width: 68px; }
+
+    .custom-box {
+      background: #fffdf9;
+      border: 1px dashed #cbbd9f;
+      border-radius: 18px;
+      padding: 16px 18px;
+      margin-top: 22px;
+    }
+
+    .custom-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+
+    .custom-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 0.9rem;
+      margin: 8px 0 0 8px;
+    }
+
+    .custom-chip button {
+      background: transparent;
+      color: var(--muted);
+      padding: 0 4px;
+      font-size: 1rem;
     }
 
     .checkout {
@@ -169,34 +208,25 @@
       z-index: 10;
     }
 
-    .checkout-row {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-      align-items: center;
-    }
-
-    .checkout input[type="text"] {
-      padding: 10px 12px;
-      border-radius: 11px;
-      border: 1px solid #d5cec0;
-      background: #fff;
-      font-size: 0.95rem;
-    }
+    .checkout-row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
 
     button {
       background: linear-gradient(135deg, var(--sage) 0%, var(--sage-dark) 100%);
       color: #fff;
       border: 0;
       border-radius: 12px;
-      padding: 10px 20px;
-      font-size: 1rem;
+      padding: 10px 18px;
+      font-size: 0.98rem;
       font-weight: 600;
       cursor: pointer;
       white-space: nowrap;
     }
 
-    button:hover:not(:disabled) { filter: brightness(1.05); }
+    button.secondary {
+      background: #efe9dd;
+      color: var(--sage-dark);
+    }
+
     button:disabled { opacity: 0.55; cursor: not-allowed; }
 
     .modal-backdrop {
@@ -217,10 +247,7 @@
       max-width: 470px;
       width: 100%;
       padding: 24px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.18);
     }
-
-    .modal h2 { margin: 0 0 8px; color: var(--sage-dark); }
 
     @media (max-width: 600px) {
       .card { flex-direction: column; align-items: stretch; }
@@ -237,7 +264,18 @@
     <p class="signoff">אוהבים,<br />זהר ורביד</p>
   </header>
 
+  <div id="filters" class="filters"></div>
   <div id="list">טוען רשימה...</div>
+
+  <section class="custom-box">
+    <strong>יש לכם רעיון למתנה שלא מופיעה ברשימה?</strong>
+    <div class="custom-row">
+      <input id="customName" type="text" placeholder="למשל: שמיכה סרוגה / שובר לחנות" style="flex:1; min-width:200px;" />
+      <input id="customQty" type="number" min="1" value="1" title="כמות" />
+      <button type="button" class="secondary" onclick="addCustomItem()">הוספה לבחירה</button>
+    </div>
+    <div id="customChips"></div>
+  </section>
 
   <div class="checkout">
     <div class="checkout-row">
@@ -258,7 +296,18 @@
 
   <script>
     const API_URL = 'https://script.google.com/macros/s/AKfycbwx7H6XyIZubi09rQ4GDJoFJk8eIcJ5RyUIxH2m2ddsyNW-Q8x63dw7w-jk1108X1dXRQ/exec';
+    const PALETTE = ['#2f5d4b', '#c69c53', '#5c7f96', '#9b6b5c', '#7c6b96', '#6b8e5a'];
+
     let currentItems = [];
+    let selectedCategory = 'הכל';
+    let customItems = [];
+    const savedSelections = new Map(); // id -> qty
+
+    function colorForCategory(cat) {
+      let hash = 0;
+      for (let i = 0; i < cat.length; i++) hash = (hash * 31 + cat.charCodeAt(i)) >>> 0;
+      return PALETTE[hash % PALETTE.length];
+    }
 
     function formatPrice(price) {
       const raw = String(price ?? '').trim();
@@ -274,6 +323,7 @@
         if (!res.ok) throw new Error('HTTP ' + res.status);
         const data = await res.json();
         currentItems = Array.isArray(data.items) ? data.items : [];
+        renderFilters();
         render();
       } catch (err) {
         console.error(err);
@@ -281,40 +331,96 @@
       }
     }
 
+    function renderFilters() {
+      const cats = ['הכל', ...new Set(currentItems.map(i => i.category || 'כללי'))];
+      const el = document.getElementById('filters');
+      el.innerHTML = cats.map(cat => `
+        <button type="button" class="filter-btn ${selectedCategory === cat ? 'active' : ''}" onclick="setCategory('${escapeAttr(cat)}')">
+          ${escapeHtml(cat)}
+        </button>
+      `).join('');
+    }
+
+    function setCategory(cat) {
+      snapshotCurrentSelections();
+      selectedCategory = cat;
+      renderFilters();
+      render();
+    }
+
+    function snapshotCurrentSelections() {
+      for (const item of currentItems) {
+        const chk = document.getElementById(`chk_${item.id}`);
+        const qtyEl = document.getElementById(`qty_${item.id}`);
+        if (chk && qtyEl) {
+          if (chk.checked) {
+            savedSelections.set(item.id, Math.min(item.remaining, Math.max(1, Number(qtyEl.value || 1))));
+          } else {
+            savedSelections.delete(item.id);
+          }
+        }
+      }
+    }
+
     function render() {
       const container = document.getElementById('list');
       container.innerHTML = '';
 
-      for (const item of currentItems) {
-        const isTaken = item.remaining <= 0;
-        const priceLabel = formatPrice(item.price);
-        const details = [
-          item.brandStore ? `מותג/חנות: ${String(item.brandStore).trim()}` : '',
-          item.color ? `צבע: ${String(item.color).trim()}` : '',
-          priceLabel,
-          item.qtyNeeded > 1 ? `נותרו ${item.remaining} מתוך ${item.qtyNeeded}` : ''
-        ].filter(Boolean).join(' • ');
+      const filtered = selectedCategory === 'הכל'
+        ? currentItems
+        : currentItems.filter(i => (i.category || 'כללי') === selectedCategory);
 
-        const div = document.createElement('div');
-        div.className = `card ${isTaken ? 'taken' : ''}`;
-        div.innerHTML = `
-          <div>
-            <div class="item-title">${escapeHtml(item.name)}</div>
-            ${item.link ? `<div><a class="item-link" href="${escapeAttr(item.link)}" target="_blank" rel="noopener">לצפייה במוצר</a></div>` : ''}
-            ${details ? `<div class="meta">${escapeHtml(details)}</div>` : ''}
-          </div>
-          <div class="controls">
-            ${isTaken
-              ? `<span class="badge">נבחר</span>`
-              : `
-                <input type="checkbox" id="chk_${item.id}" onchange="toggleQty('${item.id}')" />
-                <label for="chk_${item.id}">כמות:</label>
-                <input type="number" id="qty_${item.id}" min="1" max="${item.remaining}" value="1" disabled />
-              `
-            }
-          </div>
-        `;
-        container.appendChild(div);
+      const groups = new Map();
+      for (const item of filtered) {
+        const cat = item.category || 'כללי';
+        if (!groups.has(cat)) groups.set(cat, []);
+        groups.get(cat).push(item);
+      }
+
+      for (const [cat, items] of groups.entries()) {
+        const color = colorForCategory(cat);
+
+        const header = document.createElement('div');
+        header.className = 'cat-header';
+        header.style.setProperty('--cat-color', color);
+        header.innerHTML = `<span class="cat-dot"></span><span>${escapeHtml(cat)}</span>`;
+        container.appendChild(header);
+
+        for (const item of items) {
+          const isTaken = item.remaining <= 0;
+          const prevQty = savedSelections.get(item.id);
+          const isChecked = !isTaken && prevQty != null;
+          const qtyVal = prevQty ?? 1;
+
+          const details = [
+            item.brandStore ? `מותג/חנות: ${String(item.brandStore).trim()}` : '',
+            item.color ? `צבע: ${String(item.color).trim()}` : '',
+            formatPrice(item.price),
+            item.qtyNeeded > 1 ? `נותרו ${item.remaining} מתוך ${item.qtyNeeded}` : ''
+          ].filter(Boolean).join(' • ');
+
+          const div = document.createElement('div');
+          div.className = `card ${isTaken ? 'taken' : ''}`;
+          div.style.setProperty('--cat-color', color);
+          div.innerHTML = `
+            <div>
+              <div class="item-title">${escapeHtml(item.name)}</div>
+              ${item.link ? `<div><a class="item-link" href="${escapeAttr(item.link)}" target="_blank" rel="noopener">לצפייה במוצר</a></div>` : ''}
+              ${details ? `<div class="meta">${escapeHtml(details)}</div>` : ''}
+            </div>
+            <div class="controls">
+              ${isTaken
+                ? `<span class="badge">נבחר</span>`
+                : `
+                  <input type="checkbox" id="chk_${item.id}" ${isChecked ? 'checked' : ''} onchange="toggleQty('${item.id}')" />
+                  <label for="chk_${item.id}">כמות:</label>
+                  <input type="number" id="qty_${item.id}" min="1" max="${item.remaining}" value="${qtyVal}" ${isChecked ? '' : 'disabled'} />
+                `
+              }
+            </div>
+          `;
+          container.appendChild(div);
+        }
       }
     }
 
@@ -322,24 +428,53 @@
       const chk = document.getElementById(`chk_${id}`);
       const qty = document.getElementById(`qty_${id}`);
       qty.disabled = !chk.checked;
+      if (chk.checked) {
+        savedSelections.set(id, Number(qty.value || 1));
+      } else {
+        savedSelections.delete(id);
+      }
+    }
+
+    function addCustomItem() {
+      const nameInput = document.getElementById('customName');
+      const qtyInput = document.getElementById('customQty');
+      const name = nameInput.value.trim();
+      const qty = Math.max(1, Math.floor(Number(qtyInput.value || 1)));
+      if (!name) return alert('נא להזין שם מתנה.');
+      customItems.push({ name, qty });
+      nameInput.value = '';
+      qtyInput.value = '1';
+      renderCustomChips();
+    }
+
+    function removeCustomItem(index) {
+      customItems.splice(index, 1);
+      renderCustomChips();
+    }
+
+    function renderCustomChips() {
+      const el = document.getElementById('customChips');
+      el.innerHTML = customItems.map((c, i) => `
+        <span class="custom-chip">
+          ${escapeHtml(c.name)} ×${c.qty}
+          <button type="button" onclick="removeCustomItem(${i})" aria-label="הסרה">×</button>
+        </span>
+      `).join('');
     }
 
     async function submitPicks() {
+      snapshotCurrentSelections();
       const guestName = document.getElementById('guestName').value.trim();
       const guestNote = document.getElementById('guestNote').value.trim();
-      const picks = [];
 
-      for (const item of currentItems) {
-        if (item.remaining <= 0) continue;
-        const chk = document.getElementById(`chk_${item.id}`);
-        if (chk && chk.checked) {
-          const qty = Number(document.getElementById(`qty_${item.id}`).value || 1);
-          picks.push({ id: item.id, qty });
-        }
+      const picks = [];
+      for (const [id, qty] of savedSelections.entries()) {
+        const item = currentItems.find(i => i.id === id);
+        if (item && item.remaining > 0) picks.push({ id, qty });
       }
 
       if (!guestName) return alert('נא להזין שם.');
-      if (!picks.length) return alert('נא לבחור לפחות פריט אחד.');
+      if (!picks.length && !customItems.length) return alert('נא לבחור לפחות פריט אחד או להוסיף מתנה חופשית.');
 
       const btn = document.getElementById('confirmBtn');
       btn.disabled = true;
@@ -349,7 +484,7 @@
           method: 'POST',
           redirect: 'follow',
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({ guestName, guestNote, picks })
+          body: JSON.stringify({ guestName, guestNote, picks, customItems })
         });
         const data = await res.json();
         if (!data.ok) {
@@ -357,6 +492,9 @@
           await loadItems();
           return;
         }
+        savedSelections.clear();
+        customItems = [];
+        renderCustomChips();
         showModal(data);
         await loadItems();
       } catch (err) {
