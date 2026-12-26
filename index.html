@@ -1,174 +1,158 @@
-<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
-<html>
+<!doctype html>
+<html lang="he" dir="rtl">
 <head>
-  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-  <meta http-equiv="Content-Style-Type" content="text/css">
-  <title></title>
-  <meta name="Generator" content="Cocoa HTML Writer">
-  <meta name="CocoaVersion" content="2685.7">
-  <style type="text/css">
-    body {background-color: #f9f8f5}
-    span.s1 {font-kerning: none}
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>רשימת מתנות ללידה</title>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; max-width: 780px; margin: 24px auto; padding: 0 16px; background: #faf9f7; color: #222; }
+    .card { background: #fff; border: 1px solid #e6e2dc; border-radius: 12px; padding: 14px 16px; margin-bottom: 12px; display: flex; gap: 12px; justify-content: space-between; align-items: center; }
+    .card.taken { opacity: 0.55; background: #f3f2ef; }
+    .meta { font-size: 0.9rem; color: #555; margin-top: 4px; }
+    .badge { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 0.8rem; background: #eceae5; }
+    .controls { display: flex; align-items: center; gap: 8px; }
+    input[type="number"] { width: 64px; padding: 6px; border-radius: 8px; border: 1px solid #ccc; }
+    .checkout { position: sticky; bottom: 12px; background: #fff; border: 1px solid #d8d2c7; border-radius: 14px; padding: 14px; box-shadow: 0 8px 24px rgba(0,0,0,0.08); }
+    button { background: #1f4d3a; color: #fff; border: 0; border-radius: 10px; padding: 10px 18px; font-size: 1rem; cursor: pointer; }
+    button:disabled { opacity: 0.5; cursor: not-allowed; }
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.45); display: none; align-items: center; justify-content: center; padding: 16px; }
+    .modal { background: #fff; border-radius: 14px; max-width: 460px; width: 100%; padding: 20px; }
   </style>
 </head>
 <body>
-<h1 dir="rtl" style="margin: 0.0px 0.0px 16.1px 0.0px; font: 24.0px 'Arial Hebrew'; color: #1a1a1a; -webkit-text-stroke: #1a1a1a"><span class="s1"><b>&lt;!doctype html&gt;</b></span></h1>
-<h1 dir="rtl" style="margin: 0.0px 0.0px 16.1px 0.0px; font: 24.0px 'Arial Hebrew'; color: #1a1a1a; -webkit-text-stroke: #1a1a1a"><span class="s1"><b>&lt;html lang="he" dir="rtl"&gt;</b></span></h1>
-<h1 dir="rtl" style="margin: 0.0px 0.0px 16.1px 0.0px; font: 24.0px 'Arial Hebrew'; color: #1a1a1a; -webkit-text-stroke: #1a1a1a"><span class="s1"><b>&lt;head&gt;</b></span></h1>
-<h1 dir="rtl" style="margin: 0.0px 0.0px 16.1px 0.0px; font: 24.0px 'Arial Hebrew'; color: #1a1a1a; -webkit-text-stroke: #1a1a1a"><span class="s1"><b><span class="Apple-converted-space">  </span>&lt;meta charset="utf-8" /&gt;</b></span></h1>
-<h1 dir="rtl" style="margin: 0.0px 0.0px 16.1px 0.0px; font: 24.0px 'Arial Hebrew'; color: #1a1a1a; -webkit-text-stroke: #1a1a1a"><span class="s1"><b><span class="Apple-converted-space">  </span>&lt;meta name="viewport" content="width=device-width, initial-scale=1" /&gt;</b></span></h1>
-<h1 dir="rtl" style="margin: 0.0px 0.0px 16.1px 0.0px; font: 24.0px 'Arial Hebrew'; color: #1a1a1a; -webkit-text-stroke: #1a1a1a"><span class="s1"><b><span class="Apple-converted-space">  </span>&lt;title&gt;רשימת מתנות ללידה&lt;/title&gt;</b></span></h1>
-<h1 dir="rtl" style="margin: 0.0px 0.0px 16.1px 0.0px; font: 24.0px 'Arial Hebrew'; color: #1a1a1a; -webkit-text-stroke: #1a1a1a"><span class="s1"><b><span class="Apple-converted-space">  </span>&lt;style&gt;</b></span></h1>
-<h1 dir="rtl" style="margin: 0.0px 0.0px 16.1px 0.0px; font: 24.0px 'Arial Hebrew'; color: #1a1a1a; -webkit-text-stroke: #1a1a1a"><span class="s1"><b><span class="Apple-converted-space">    </span>body { font-family: system-ui, -apple-system, sans-serif; max-width: 780px; margin: 24px auto; padding: 0 16px; background: #faf9f7; color: #222; }</b></span></h1>
-<h1 dir="rtl" style="margin: 0.0px 0.0px 16.1px 0.0px; font: 24.0px 'Arial Hebrew'; color: #1a1a1a; -webkit-text-stroke: #1a1a1a"><span class="s1"><b><span class="Apple-converted-space">    </span>.card { background: #fff; border: 1px solid #e6e2dc; border-radius: 12px; padding: 14px 16px; margin-bottom: 12px; display: flex; gap: 12px; justify-content: space-between; align-items: center; }</b></span></h1>
-<h1 dir="rtl" style="margin: 0.0px 0.0px 16.1px 0.0px; font: 24.0px 'Arial Hebrew'; color: #1a1a1a; -webkit-text-stroke: #1a1a1a"><span class="s1"><b><span class="Apple-converted-space">    </span>.card.taken { opacity: 0.55; background: #f3f2ef; }</b></span></h1>
-<h1 dir="rtl" style="margin: 0.0px 0.0px 16.1px 0.0px; font: 24.0px 'Arial Hebrew'; color: #1a1a1a; -webkit-text-stroke: #1a1a1a"><span class="s1"><b><span class="Apple-converted-space">    </span>.meta { font-size: 0.9rem; color: #555; margin-top: 4px; }</b></span></h1>
-<h1 dir="rtl" style="margin: 0.0px 0.0px 16.1px 0.0px; font: 24.0px 'Arial Hebrew'; color: #1a1a1a; -webkit-text-stroke: #1a1a1a"><span class="s1"><b><span class="Apple-converted-space">    </span>.badge { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 0.8rem; background: #eceae5; }</b></span></h1>
-<h1 dir="rtl" style="margin: 0.0px 0.0px 16.1px 0.0px; font: 24.0px 'Arial Hebrew'; color: #1a1a1a; -webkit-text-stroke: #1a1a1a"><span class="s1"><b><span class="Apple-converted-space">    </span>.controls { display: flex; align-items: center; gap: 8px; }</b></span></h1>
-<h1 dir="rtl" style="margin: 0.0px 0.0px 16.1px 0.0px; font: 24.0px 'Arial Hebrew'; color: #1a1a1a; -webkit-text-stroke: #1a1a1a"><span class="s1"><b><span class="Apple-converted-space">    </span>input[type="number"] { width: 64px; padding: 6px; border-radius: 8px; border: 1px solid #ccc; }</b></span></h1>
-<h1 dir="rtl" style="margin: 0.0px 0.0px 16.1px 0.0px; font: 24.0px 'Arial Hebrew'; color: #1a1a1a; -webkit-text-stroke: #1a1a1a"><span class="s1"><b><span class="Apple-converted-space">    </span>.checkout { position: sticky; bottom: 12px; background: #fff; border: 1px solid #d8d2c7; border-radius: 14px; padding: 14px; box-shadow: 0 8px 24px rgba(0,0,0,0.08); }</b></span></h1>
-<h1 dir="rtl" style="margin: 0.0px 0.0px 16.1px 0.0px; font: 24.0px 'Arial Hebrew'; color: #1a1a1a; -webkit-text-stroke: #1a1a1a"><span class="s1"><b><span class="Apple-converted-space">    </span>button { background: #1f4d3a; color: #fff; border: 0; border-radius: 10px; padding: 10px 18px; font-size: 1rem; cursor: pointer; }</b></span></h1>
-<h1 dir="rtl" style="margin: 0.0px 0.0px 16.1px 0.0px; font: 24.0px 'Arial Hebrew'; color: #1a1a1a; -webkit-text-stroke: #1a1a1a"><span class="s1"><b><span class="Apple-converted-space">    </span>button:disabled { opacity: 0.5; cursor: not-allowed; }</b></span></h1>
-<h1 dir="rtl" style="margin: 0.0px 0.0px 16.1px 0.0px; font: 24.0px 'Arial Hebrew'; color: #1a1a1a; -webkit-text-stroke: #1a1a1a"><span class="s1"><b><span class="Apple-converted-space">    </span>.modal-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.45); display: none; align-items: center; justify-content: center; padding: 16px; }</b></span></h1>
-<h1 dir="rtl" style="margin: 0.0px 0.0px 16.1px 0.0px; font: 24.0px 'Arial Hebrew'; color: #1a1a1a; -webkit-text-stroke: #1a1a1a"><span class="s1"><b><span class="Apple-converted-space">    </span>.modal { background: #fff; border-radius: 14px; max-width: 460px; width: 100%; padding: 20px; }</b></span></h1>
-<h1 dir="rtl" style="margin: 0.0px 0.0px 16.1px 0.0px; font: 24.0px 'Arial Hebrew'; color: #1a1a1a; -webkit-text-stroke: #1a1a1a"><span class="s1"><b><span class="Apple-converted-space">  </span>&lt;/style&gt;</b></span></h1>
-<h1 dir="rtl" style="margin: 0.0px 0.0px 16.1px 0.0px; font: 24.0px 'Arial Hebrew'; color: #1a1a1a; -webkit-text-stroke: #1a1a1a"><span class="s1"><b>&lt;/head&gt;</b></span></h1>
-<h1 dir="rtl" style="margin: 0.0px 0.0px 16.1px 0.0px; font: 24.0px 'Arial Hebrew'; color: #1a1a1a; -webkit-text-stroke: #1a1a1a"><span class="s1"><b>&lt;body&gt;</b></span></h1>
-<h1 dir="rtl" style="margin: 0.0px 0.0px 16.1px 0.0px; font: 24.0px 'Arial Hebrew'; color: #1a1a1a; -webkit-text-stroke: #1a1a1a"><span class="s1"><b><span class="Apple-converted-space">  </span>&lt;h1&gt;רשימת מתנות לקראת הלידה&lt;/h1&gt;</b></span></h1>
-<h1 dir="rtl" style="margin: 0.0px 0.0px 16.1px 0.0px; font: 24.0px 'Arial Hebrew'; color: #1a1a1a; -webkit-text-stroke: #1a1a1a"><span class="s1"><b><span class="Apple-converted-space">  </span>&lt;p&gt;אפשר לבחור פריט אחד או כמה, ולעדכן כמות מתוך מה שפנוי. שמות הבוחרים לא מוצגים ברשימה.&lt;/p&gt;</b></span></h1>
-<h1 dir="rtl" style="margin: 0.0px 0.0px 16.1px 0.0px; font: 24.0px 'Arial Hebrew'; color: #1a1a1a; -webkit-text-stroke: #1a1a1a; min-height: 29.0px"><span class="s1"><b></b></span><br></h1>
-<h1 dir="rtl" style="margin: 0.0px 0.0px 16.1px 0.0px; font: 24.0px 'Arial Hebrew'; color: #1a1a1a; -webkit-text-stroke: #1a1a1a"><span class="s1"><b><span class="Apple-converted-space">  </span>&lt;div id="list"&gt;טוען רשימה...&lt;/div&gt;</b></span></h1>
-<h1 dir="rtl" style="margin: 0.0px 0.0px 16.1px 0.0px; font: 24.0px 'Arial Hebrew'; color: #1a1a1a; -webkit-text-stroke: #1a1a1a; min-height: 29.0px"><span class="s1"><b></b></span><br></h1>
-<h1 dir="rtl" style="margin: 0.0px 0.0px 16.1px 0.0px; font: 24.0px 'Arial Hebrew'; color: #1a1a1a; -webkit-text-stroke: #1a1a1a"><span class="s1"><b><span class="Apple-converted-space">  </span>&lt;div class="checkout"&gt;</b></span></h1>
-<h1 dir="rtl" style="margin: 0.0px 0.0px 16.1px 0.0px; font: 24.0px 'Arial Hebrew'; color: #1a1a1a; -webkit-text-stroke: #1a1a1a"><span class="s1"><b><span class="Apple-converted-space">    </span>&lt;div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:10px;"&gt;</b></span></h1>
-<h1 dir="rtl" style="margin: 0.0px 0.0px 16.1px 0.0px; font: 24.0px 'Arial Hebrew'; color: #1a1a1a; -webkit-text-stroke: #1a1a1a"><span class="s1"><b><span class="Apple-converted-space">      </span>&lt;input id="guestName" type="text" placeholder="השם שלך (חובה)" style="flex:1; min-width:180px; padding:8px; border-radius:8px; border:1px solid #ccc;" /&gt;</b></span></h1>
-<h1 dir="rtl" style="margin: 0.0px 0.0px 16.1px 0.0px; font: 24.0px 'Arial Hebrew'; color: #1a1a1a; -webkit-text-stroke: #1a1a1a"><span class="s1"><b><span class="Apple-converted-space">      </span>&lt;input id="guestNote" type="text" placeholder="הערה / ברכה (אופציונלי)" style="flex:2; min-width:200px; padding:8px; border-radius:8px; border:1px solid #ccc;" /&gt;</b></span></h1>
-<h1 dir="rtl" style="margin: 0.0px 0.0px 16.1px 0.0px; font: 24.0px 'Arial Hebrew'; color: #1a1a1a; -webkit-text-stroke: #1a1a1a"><span class="s1"><b><span class="Apple-converted-space">    </span>&lt;/div&gt;</b></span></h1>
-<h1 dir="rtl" style="margin: 0.0px 0.0px 16.1px 0.0px; font: 24.0px 'Arial Hebrew'; color: #1a1a1a; -webkit-text-stroke: #1a1a1a"><span class="s1"><b><span class="Apple-converted-space">    </span>&lt;button id="confirmBtn" onclick="submitPicks()"&gt;אישור בחירה&lt;/button&gt;</b></span></h1>
-<h1 dir="rtl" style="margin: 0.0px 0.0px 16.1px 0.0px; font: 24.0px 'Arial Hebrew'; color: #1a1a1a; -webkit-text-stroke: #1a1a1a"><span class="s1"><b><span class="Apple-converted-space">  </span>&lt;/div&gt;</b></span></h1>
-<h1 dir="rtl" style="margin: 0.0px 0.0px 16.1px 0.0px; font: 24.0px 'Arial Hebrew'; color: #1a1a1a; -webkit-text-stroke: #1a1a1a; min-height: 29.0px"><span class="s1"><b></b></span><br></h1>
-<h1 dir="rtl" style="margin: 0.0px 0.0px 16.1px 0.0px; font: 24.0px 'Arial Hebrew'; color: #1a1a1a; -webkit-text-stroke: #1a1a1a"><span class="s1"><b><span class="Apple-converted-space">  </span>&lt;div id="modalBackdrop" class="modal-backdrop"&gt;</b></span></h1>
-<h1 dir="rtl" style="margin: 0.0px 0.0px 16.1px 0.0px; font: 24.0px 'Arial Hebrew'; color: #1a1a1a; -webkit-text-stroke: #1a1a1a"><span class="s1"><b><span class="Apple-converted-space">    </span>&lt;div class="modal"&gt;</b></span></h1>
-<h1 dir="rtl" style="margin: 0.0px 0.0px 16.1px 0.0px; font: 24.0px 'Arial Hebrew'; color: #1a1a1a; -webkit-text-stroke: #1a1a1a"><span class="s1"><b><span class="Apple-converted-space">      </span>&lt;h2&gt;תודה רבה!&lt;/h2&gt;</b></span></h1>
-<h1 dir="rtl" style="margin: 0.0px 0.0px 16.1px 0.0px; font: 24.0px 'Arial Hebrew'; color: #1a1a1a; -webkit-text-stroke: #1a1a1a"><span class="s1"><b><span class="Apple-converted-space">      </span>&lt;p id="modalSummary"&gt;&lt;/p&gt;</b></span></h1>
-<h1 dir="rtl" style="margin: 0.0px 0.0px 16.1px 0.0px; font: 24.0px 'Arial Hebrew'; color: #1a1a1a; -webkit-text-stroke: #1a1a1a"><span class="s1"><b><span class="Apple-converted-space">      </span>&lt;ul id="modalList"&gt;&lt;/ul&gt;</b></span></h1>
-<h1 dir="rtl" style="margin: 0.0px 0.0px 16.1px 0.0px; font: 24.0px 'Arial Hebrew'; color: #1a1a1a; -webkit-text-stroke: #1a1a1a"><span class="s1"><b><span class="Apple-converted-space">      </span>&lt;button onclick="closeModal()"&gt;סגירה&lt;/button&gt;</b></span></h1>
-<h1 dir="rtl" style="margin: 0.0px 0.0px 16.1px 0.0px; font: 24.0px 'Arial Hebrew'; color: #1a1a1a; -webkit-text-stroke: #1a1a1a"><span class="s1"><b><span class="Apple-converted-space">    </span>&lt;/div&gt;</b></span></h1>
-<h1 dir="rtl" style="margin: 0.0px 0.0px 16.1px 0.0px; font: 24.0px 'Arial Hebrew'; color: #1a1a1a; -webkit-text-stroke: #1a1a1a"><span class="s1"><b><span class="Apple-converted-space">  </span>&lt;/div&gt;</b></span></h1>
-<h1 dir="rtl" style="margin: 0.0px 0.0px 16.1px 0.0px; font: 24.0px 'Arial Hebrew'; color: #1a1a1a; -webkit-text-stroke: #1a1a1a; min-height: 29.0px"><span class="s1"><b></b></span><br></h1>
-<h1 dir="rtl" style="margin: 0.0px 0.0px 16.1px 0.0px; font: 24.0px 'Arial Hebrew'; color: #1a1a1a; -webkit-text-stroke: #1a1a1a"><span class="s1"><b><span class="Apple-converted-space">  </span>&lt;script&gt;</b></span></h1>
-<h1 dir="rtl" style="margin: 0.0px 0.0px 16.1px 0.0px; font: 24.0px 'Arial Hebrew'; color: #1a1a1a; -webkit-text-stroke: #1a1a1a"><span class="s1"><b><span class="Apple-converted-space">    </span>const API_URL = 'https://script.googleusercontent.com/macros/echo?user_content_key=AYwcFurs7gjsva9qahxq7oQsMUC1kr9bMRcNr_qLtaTu-b1Decp9E50P01TjUR7BSyGToz4U92UDNc5jQYvYxT-7_SCMi0fQuu-_lOYs2RLGXq37wgzqvKxRJ-YAhpw35GhjiK23uwlA-EaYKUBB0k-xATVnWvQij8R4uzQT4n91m8PuJev-Hzzy4BHpnaa_oM3oVnsXhVCI28KMoTa8yGir06rkvgujlmfEW7ugpyrQaCE0PsmrjVKl4idgtadYZ3LSiVzGDmFtJfi48RF61xDVAer4CVjobw&amp;lib=Mv1JbgXLe-D1z043cR7ECdd4U3DtWkxlW';</b></span></h1>
-<h1 dir="rtl" style="margin: 0.0px 0.0px 16.1px 0.0px; font: 24.0px 'Arial Hebrew'; color: #1a1a1a; -webkit-text-stroke: #1a1a1a"><span class="s1"><b><span class="Apple-converted-space">    </span>let currentItems = [];</b></span></h1>
-<h1 dir="rtl" style="margin: 0.0px 0.0px 16.1px 0.0px; font: 24.0px 'Arial Hebrew'; color: #1a1a1a; -webkit-text-stroke: #1a1a1a; min-height: 29.0px"><span class="s1"><b></b></span><br></h1>
-<h1 dir="rtl" style="margin: 0.0px 0.0px 16.1px 0.0px; font: 24.0px 'Arial Hebrew'; color: #1a1a1a; -webkit-text-stroke: #1a1a1a"><span class="s1"><b><span class="Apple-converted-space">    </span>async function loadItems() {</b></span></h1>
-<h1 dir="rtl" style="margin: 0.0px 0.0px 16.1px 0.0px; font: 24.0px 'Arial Hebrew'; color: #1a1a1a; -webkit-text-stroke: #1a1a1a"><span class="s1"><b><span class="Apple-converted-space">      </span>const res = await fetch(API_URL);</b></span></h1>
-<h1 dir="rtl" style="margin: 0.0px 0.0px 16.1px 0.0px; font: 24.0px 'Arial Hebrew'; color: #1a1a1a; -webkit-text-stroke: #1a1a1a"><span class="s1"><b><span class="Apple-converted-space">      </span>const data = await res.json();</b></span></h1>
-<h1 dir="rtl" style="margin: 0.0px 0.0px 16.1px 0.0px; font: 24.0px 'Arial Hebrew'; color: #1a1a1a; -webkit-text-stroke: #1a1a1a"><span class="s1"><b><span class="Apple-converted-space">      </span>currentItems = data.items || [];</b></span></h1>
-<h1 dir="rtl" style="margin: 0.0px 0.0px 16.1px 0.0px; font: 24.0px 'Arial Hebrew'; color: #1a1a1a; -webkit-text-stroke: #1a1a1a"><span class="s1"><b><span class="Apple-converted-space">      </span>render();</b></span></h1>
-<h1 dir="rtl" style="margin: 0.0px 0.0px 16.1px 0.0px; font: 24.0px 'Arial Hebrew'; color: #1a1a1a; -webkit-text-stroke: #1a1a1a"><span class="s1"><b><span class="Apple-converted-space">    </span>}</b></span></h1>
-<h1 dir="rtl" style="margin: 0.0px 0.0px 16.1px 0.0px; font: 24.0px 'Arial Hebrew'; color: #1a1a1a; -webkit-text-stroke: #1a1a1a; min-height: 29.0px"><span class="s1"><b></b></span><br></h1>
-<h1 dir="rtl" style="margin: 0.0px 0.0px 16.1px 0.0px; font: 24.0px 'Arial Hebrew'; color: #1a1a1a; -webkit-text-stroke: #1a1a1a"><span class="s1"><b><span class="Apple-converted-space">    </span>function render() {</b></span></h1>
-<h1 dir="rtl" style="margin: 0.0px 0.0px 16.1px 0.0px; font: 24.0px 'Arial Hebrew'; color: #1a1a1a; -webkit-text-stroke: #1a1a1a"><span class="s1"><b><span class="Apple-converted-space">      </span>const container = document.getElementById('list');</b></span></h1>
-<h1 dir="rtl" style="margin: 0.0px 0.0px 16.1px 0.0px; font: 24.0px 'Arial Hebrew'; color: #1a1a1a; -webkit-text-stroke: #1a1a1a"><span class="s1"><b><span class="Apple-converted-space">      </span>container.innerHTML = '';</b></span></h1>
-<h1 dir="rtl" style="margin: 0.0px 0.0px 16.1px 0.0px; font: 24.0px 'Arial Hebrew'; color: #1a1a1a; -webkit-text-stroke: #1a1a1a; min-height: 29.0px"><span class="s1"><b></b></span><br></h1>
-<h1 dir="rtl" style="margin: 0.0px 0.0px 16.1px 0.0px; font: 24.0px 'Arial Hebrew'; color: #1a1a1a; -webkit-text-stroke: #1a1a1a"><span class="s1"><b><span class="Apple-converted-space">      </span>for (const item of currentItems) {</b></span></h1>
-<h1 dir="rtl" style="margin: 0.0px 0.0px 16.1px 0.0px; font: 24.0px 'Arial Hebrew'; color: #1a1a1a; -webkit-text-stroke: #1a1a1a"><span class="s1"><b><span class="Apple-converted-space">        </span>const isTaken = item.remaining &lt;= 0;</b></span></h1>
-<h1 dir="rtl" style="margin: 0.0px 0.0px 16.1px 0.0px; font: 24.0px 'Arial Hebrew'; color: #1a1a1a; -webkit-text-stroke: #1a1a1a"><span class="s1"><b><span class="Apple-converted-space">        </span>const details = [</b></span></h1>
-<h1 dir="rtl" style="margin: 0.0px 0.0px 16.1px 0.0px; font: 24.0px 'Arial Hebrew'; color: #1a1a1a; -webkit-text-stroke: #1a1a1a"><span class="s1"><b><span class="Apple-converted-space">          </span>item.brandStore ? `מותג/חנות: ${item.brandStore}` : '',</b></span></h1>
-<h1 dir="rtl" style="margin: 0.0px 0.0px 16.1px 0.0px; font: 24.0px 'Arial Hebrew'; color: #1a1a1a; -webkit-text-stroke: #1a1a1a"><span class="s1"><b><span class="Apple-converted-space">          </span>item.color ? `צבע: ${item.color}` : '',</b></span></h1>
-<h1 dir="rtl" style="margin: 0.0px 0.0px 16.1px 0.0px; font: 24.0px 'Arial Hebrew'; color: #1a1a1a; -webkit-text-stroke: #1a1a1a"><span class="s1"><b><span class="Apple-converted-space">          </span>item.price !== '' ? `מחיר משוער: ₪${item.price}` : '',</b></span></h1>
-<h1 dir="rtl" style="margin: 0.0px 0.0px 16.1px 0.0px; font: 24.0px 'Arial Hebrew'; color: #1a1a1a; -webkit-text-stroke: #1a1a1a"><span class="s1"><b><span class="Apple-converted-space">          </span>item.qtyNeeded &gt; 1 ? `נותרו ${item.remaining} מתוך ${item.qtyNeeded}` : ''</b></span></h1>
-<h1 dir="rtl" style="margin: 0.0px 0.0px 16.1px 0.0px; font: 24.0px 'Arial Hebrew'; color: #1a1a1a; -webkit-text-stroke: #1a1a1a"><span class="s1"><b><span class="Apple-converted-space">        </span>].filter(Boolean).join(' • ');</b></span></h1>
-<h1 dir="rtl" style="margin: 0.0px 0.0px 16.1px 0.0px; font: 24.0px 'Arial Hebrew'; color: #1a1a1a; -webkit-text-stroke: #1a1a1a; min-height: 29.0px"><span class="s1"><b></b></span><br></h1>
-<h1 dir="rtl" style="margin: 0.0px 0.0px 16.1px 0.0px; font: 24.0px 'Arial Hebrew'; color: #1a1a1a; -webkit-text-stroke: #1a1a1a"><span class="s1"><b><span class="Apple-converted-space">        </span>const div = document.createElement('div');</b></span></h1>
-<h1 dir="rtl" style="margin: 0.0px 0.0px 16.1px 0.0px; font: 24.0px 'Arial Hebrew'; color: #1a1a1a; -webkit-text-stroke: #1a1a1a"><span class="s1"><b><span class="Apple-converted-space">        </span>div.className = `card ${isTaken ? 'taken' : ''}`;</b></span></h1>
-<h1 dir="rtl" style="margin: 0.0px 0.0px 16.1px 0.0px; font: 24.0px 'Arial Hebrew'; color: #1a1a1a; -webkit-text-stroke: #1a1a1a"><span class="s1"><b><span class="Apple-converted-space">        </span>div.innerHTML = `</b></span></h1>
-<h1 dir="rtl" style="margin: 0.0px 0.0px 16.1px 0.0px; font: 24.0px 'Arial Hebrew'; color: #1a1a1a; -webkit-text-stroke: #1a1a1a"><span class="s1"><b><span class="Apple-converted-space">          </span>&lt;div&gt;</b></span></h1>
-<h1 dir="rtl" style="margin: 0.0px 0.0px 16.1px 0.0px; font: 24.0px 'Arial Hebrew'; color: #1a1a1a; -webkit-text-stroke: #1a1a1a"><span class="s1"><b><span class="Apple-converted-space">            </span>&lt;strong&gt;${escapeHtml(item.name)}&lt;/strong&gt;</b></span></h1>
-<h1 dir="rtl" style="margin: 0.0px 0.0px 16.1px 0.0px; font: 24.0px 'Arial Hebrew'; color: #1a1a1a; -webkit-text-stroke: #1a1a1a"><span class="s1"><b><span class="Apple-converted-space">            </span>${item.link ? ` &lt;a href="${escapeAttr(item.link)}" target="_blank" rel="noopener"&gt;קישור&lt;/a&gt;` : ''}</b></span></h1>
-<h1 dir="rtl" style="margin: 0.0px 0.0px 16.1px 0.0px; font: 24.0px 'Arial Hebrew'; color: #1a1a1a; -webkit-text-stroke: #1a1a1a"><span class="s1"><b><span class="Apple-converted-space">            </span>&lt;div class="meta"&gt;${escapeHtml(details)}&lt;/div&gt;</b></span></h1>
-<h1 dir="rtl" style="margin: 0.0px 0.0px 16.1px 0.0px; font: 24.0px 'Arial Hebrew'; color: #1a1a1a; -webkit-text-stroke: #1a1a1a"><span class="s1"><b><span class="Apple-converted-space">          </span>&lt;/div&gt;</b></span></h1>
-<h1 dir="rtl" style="margin: 0.0px 0.0px 16.1px 0.0px; font: 24.0px 'Arial Hebrew'; color: #1a1a1a; -webkit-text-stroke: #1a1a1a"><span class="s1"><b><span class="Apple-converted-space">          </span>&lt;div class="controls"&gt;</b></span></h1>
-<h1 dir="rtl" style="margin: 0.0px 0.0px 16.1px 0.0px; font: 24.0px 'Arial Hebrew'; color: #1a1a1a; -webkit-text-stroke: #1a1a1a"><span class="s1"><b><span class="Apple-converted-space">            </span>${isTaken</b></span></h1>
-<h1 dir="rtl" style="margin: 0.0px 0.0px 16.1px 0.0px; font: 24.0px 'Arial Hebrew'; color: #1a1a1a; -webkit-text-stroke: #1a1a1a"><span class="s1"><b><span class="Apple-converted-space">              </span>? `&lt;span class="badge"&gt;נבחר&lt;/span&gt;`</b></span></h1>
-<h1 dir="rtl" style="margin: 0.0px 0.0px 16.1px 0.0px; font: 24.0px 'Arial Hebrew'; color: #1a1a1a; -webkit-text-stroke: #1a1a1a"><span class="s1"><b><span class="Apple-converted-space">              </span>: `</b></span></h1>
-<h1 dir="rtl" style="margin: 0.0px 0.0px 16.1px 0.0px; font: 24.0px 'Arial Hebrew'; color: #1a1a1a; -webkit-text-stroke: #1a1a1a"><span class="s1"><b><span class="Apple-converted-space">                </span>&lt;input type="checkbox" id="chk_${item.id}" onchange="toggleQty('${item.id}')" /&gt;</b></span></h1>
-<h1 dir="rtl" style="margin: 0.0px 0.0px 16.1px 0.0px; font: 24.0px 'Arial Hebrew'; color: #1a1a1a; -webkit-text-stroke: #1a1a1a"><span class="s1"><b><span class="Apple-converted-space">                </span>&lt;label for="chk_${item.id}"&gt;כמות:&lt;/label&gt;</b></span></h1>
-<h1 dir="rtl" style="margin: 0.0px 0.0px 16.1px 0.0px; font: 24.0px 'Arial Hebrew'; color: #1a1a1a; -webkit-text-stroke: #1a1a1a"><span class="s1"><b><span class="Apple-converted-space">                </span>&lt;input type="number" id="qty_${item.id}" min="1" max="${item.remaining}" value="1" disabled /&gt;</b></span></h1>
-<h1 dir="rtl" style="margin: 0.0px 0.0px 16.1px 0.0px; font: 24.0px 'Arial Hebrew'; color: #1a1a1a; -webkit-text-stroke: #1a1a1a"><span class="s1"><b><span class="Apple-converted-space">              </span>`</b></span></h1>
-<h1 dir="rtl" style="margin: 0.0px 0.0px 16.1px 0.0px; font: 24.0px 'Arial Hebrew'; color: #1a1a1a; -webkit-text-stroke: #1a1a1a"><span class="s1"><b><span class="Apple-converted-space">            </span>}</b></span></h1>
-<h1 dir="rtl" style="margin: 0.0px 0.0px 16.1px 0.0px; font: 24.0px 'Arial Hebrew'; color: #1a1a1a; -webkit-text-stroke: #1a1a1a"><span class="s1"><b><span class="Apple-converted-space">          </span>&lt;/div&gt;</b></span></h1>
-<h1 dir="rtl" style="margin: 0.0px 0.0px 16.1px 0.0px; font: 24.0px 'Arial Hebrew'; color: #1a1a1a; -webkit-text-stroke: #1a1a1a"><span class="s1"><b><span class="Apple-converted-space">        </span>`;</b></span></h1>
-<h1 dir="rtl" style="margin: 0.0px 0.0px 16.1px 0.0px; font: 24.0px 'Arial Hebrew'; color: #1a1a1a; -webkit-text-stroke: #1a1a1a"><span class="s1"><b><span class="Apple-converted-space">        </span>container.appendChild(div);</b></span></h1>
-<h1 dir="rtl" style="margin: 0.0px 0.0px 16.1px 0.0px; font: 24.0px 'Arial Hebrew'; color: #1a1a1a; -webkit-text-stroke: #1a1a1a"><span class="s1"><b><span class="Apple-converted-space">      </span>}</b></span></h1>
-<h1 dir="rtl" style="margin: 0.0px 0.0px 16.1px 0.0px; font: 24.0px 'Arial Hebrew'; color: #1a1a1a; -webkit-text-stroke: #1a1a1a"><span class="s1"><b><span class="Apple-converted-space">    </span>}</b></span></h1>
-<h1 dir="rtl" style="margin: 0.0px 0.0px 16.1px 0.0px; font: 24.0px 'Arial Hebrew'; color: #1a1a1a; -webkit-text-stroke: #1a1a1a; min-height: 29.0px"><span class="s1"><b></b></span><br></h1>
-<h1 dir="rtl" style="margin: 0.0px 0.0px 16.1px 0.0px; font: 24.0px 'Arial Hebrew'; color: #1a1a1a; -webkit-text-stroke: #1a1a1a"><span class="s1"><b><span class="Apple-converted-space">    </span>function toggleQty(id) {</b></span></h1>
-<h1 dir="rtl" style="margin: 0.0px 0.0px 16.1px 0.0px; font: 24.0px 'Arial Hebrew'; color: #1a1a1a; -webkit-text-stroke: #1a1a1a"><span class="s1"><b><span class="Apple-converted-space">      </span>const chk = document.getElementById(`chk_${id}`);</b></span></h1>
-<h1 dir="rtl" style="margin: 0.0px 0.0px 16.1px 0.0px; font: 24.0px 'Arial Hebrew'; color: #1a1a1a; -webkit-text-stroke: #1a1a1a"><span class="s1"><b><span class="Apple-converted-space">      </span>const qty = document.getElementById(`qty_${id}`);</b></span></h1>
-<h1 dir="rtl" style="margin: 0.0px 0.0px 16.1px 0.0px; font: 24.0px 'Arial Hebrew'; color: #1a1a1a; -webkit-text-stroke: #1a1a1a"><span class="s1"><b><span class="Apple-converted-space">      </span>qty.disabled = !chk.checked;</b></span></h1>
-<h1 dir="rtl" style="margin: 0.0px 0.0px 16.1px 0.0px; font: 24.0px 'Arial Hebrew'; color: #1a1a1a; -webkit-text-stroke: #1a1a1a"><span class="s1"><b><span class="Apple-converted-space">    </span>}</b></span></h1>
-<h1 dir="rtl" style="margin: 0.0px 0.0px 16.1px 0.0px; font: 24.0px 'Arial Hebrew'; color: #1a1a1a; -webkit-text-stroke: #1a1a1a; min-height: 29.0px"><span class="s1"><b></b></span><br></h1>
-<h1 dir="rtl" style="margin: 0.0px 0.0px 16.1px 0.0px; font: 24.0px 'Arial Hebrew'; color: #1a1a1a; -webkit-text-stroke: #1a1a1a"><span class="s1"><b><span class="Apple-converted-space">    </span>async function submitPicks() {</b></span></h1>
-<h1 dir="rtl" style="margin: 0.0px 0.0px 16.1px 0.0px; font: 24.0px 'Arial Hebrew'; color: #1a1a1a; -webkit-text-stroke: #1a1a1a"><span class="s1"><b><span class="Apple-converted-space">      </span>const guestName = document.getElementById('guestName').value.trim();</b></span></h1>
-<h1 dir="rtl" style="margin: 0.0px 0.0px 16.1px 0.0px; font: 24.0px 'Arial Hebrew'; color: #1a1a1a; -webkit-text-stroke: #1a1a1a"><span class="s1"><b><span class="Apple-converted-space">      </span>const guestNote = document.getElementById('guestNote').value.trim();</b></span></h1>
-<h1 dir="rtl" style="margin: 0.0px 0.0px 16.1px 0.0px; font: 24.0px 'Arial Hebrew'; color: #1a1a1a; -webkit-text-stroke: #1a1a1a"><span class="s1"><b><span class="Apple-converted-space">      </span>const picks = [];</b></span></h1>
-<h1 dir="rtl" style="margin: 0.0px 0.0px 16.1px 0.0px; font: 24.0px 'Arial Hebrew'; color: #1a1a1a; -webkit-text-stroke: #1a1a1a; min-height: 29.0px"><span class="s1"><b></b></span><br></h1>
-<h1 dir="rtl" style="margin: 0.0px 0.0px 16.1px 0.0px; font: 24.0px 'Arial Hebrew'; color: #1a1a1a; -webkit-text-stroke: #1a1a1a"><span class="s1"><b><span class="Apple-converted-space">      </span>for (const item of currentItems) {</b></span></h1>
-<h1 dir="rtl" style="margin: 0.0px 0.0px 16.1px 0.0px; font: 24.0px 'Arial Hebrew'; color: #1a1a1a; -webkit-text-stroke: #1a1a1a"><span class="s1"><b><span class="Apple-converted-space">        </span>if (item.remaining &lt;= 0) continue;</b></span></h1>
-<h1 dir="rtl" style="margin: 0.0px 0.0px 16.1px 0.0px; font: 24.0px 'Arial Hebrew'; color: #1a1a1a; -webkit-text-stroke: #1a1a1a"><span class="s1"><b><span class="Apple-converted-space">        </span>const chk = document.getElementById(`chk_${item.id}`);</b></span></h1>
-<h1 dir="rtl" style="margin: 0.0px 0.0px 16.1px 0.0px; font: 24.0px 'Arial Hebrew'; color: #1a1a1a; -webkit-text-stroke: #1a1a1a"><span class="s1"><b><span class="Apple-converted-space">        </span>if (chk &amp;&amp; chk.checked) {</b></span></h1>
-<h1 dir="rtl" style="margin: 0.0px 0.0px 16.1px 0.0px; font: 24.0px 'Arial Hebrew'; color: #1a1a1a; -webkit-text-stroke: #1a1a1a"><span class="s1"><b><span class="Apple-converted-space">          </span>const qty = Number(document.getElementById(`qty_${item.id}`).value || 1);</b></span></h1>
-<h1 dir="rtl" style="margin: 0.0px 0.0px 16.1px 0.0px; font: 24.0px 'Arial Hebrew'; color: #1a1a1a; -webkit-text-stroke: #1a1a1a"><span class="s1"><b><span class="Apple-converted-space">          </span>picks.push({ id: item.id, qty });</b></span></h1>
-<h1 dir="rtl" style="margin: 0.0px 0.0px 16.1px 0.0px; font: 24.0px 'Arial Hebrew'; color: #1a1a1a; -webkit-text-stroke: #1a1a1a"><span class="s1"><b><span class="Apple-converted-space">        </span>}</b></span></h1>
-<h1 dir="rtl" style="margin: 0.0px 0.0px 16.1px 0.0px; font: 24.0px 'Arial Hebrew'; color: #1a1a1a; -webkit-text-stroke: #1a1a1a"><span class="s1"><b><span class="Apple-converted-space">      </span>}</b></span></h1>
-<h1 dir="rtl" style="margin: 0.0px 0.0px 16.1px 0.0px; font: 24.0px 'Arial Hebrew'; color: #1a1a1a; -webkit-text-stroke: #1a1a1a; min-height: 29.0px"><span class="s1"><b></b></span><br></h1>
-<h1 dir="rtl" style="margin: 0.0px 0.0px 16.1px 0.0px; font: 24.0px 'Arial Hebrew'; color: #1a1a1a; -webkit-text-stroke: #1a1a1a"><span class="s1"><b><span class="Apple-converted-space">      </span>if (!guestName) return alert('נא להזין שם.');</b></span></h1>
-<h1 dir="rtl" style="margin: 0.0px 0.0px 16.1px 0.0px; font: 24.0px 'Arial Hebrew'; color: #1a1a1a; -webkit-text-stroke: #1a1a1a"><span class="s1"><b><span class="Apple-converted-space">      </span>if (!picks.length) return alert('נא לבחור לפחות פריט אחד.');</b></span></h1>
-<h1 dir="rtl" style="margin: 0.0px 0.0px 16.1px 0.0px; font: 24.0px 'Arial Hebrew'; color: #1a1a1a; -webkit-text-stroke: #1a1a1a; min-height: 29.0px"><span class="s1"><b></b></span><br></h1>
-<h1 dir="rtl" style="margin: 0.0px 0.0px 16.1px 0.0px; font: 24.0px 'Arial Hebrew'; color: #1a1a1a; -webkit-text-stroke: #1a1a1a"><span class="s1"><b><span class="Apple-converted-space">      </span>const btn = document.getElementById('confirmBtn');</b></span></h1>
-<h1 dir="rtl" style="margin: 0.0px 0.0px 16.1px 0.0px; font: 24.0px 'Arial Hebrew'; color: #1a1a1a; -webkit-text-stroke: #1a1a1a"><span class="s1"><b><span class="Apple-converted-space">      </span>btn.disabled = true;</b></span></h1>
-<h1 dir="rtl" style="margin: 0.0px 0.0px 16.1px 0.0px; font: 24.0px 'Arial Hebrew'; color: #1a1a1a; -webkit-text-stroke: #1a1a1a; min-height: 29.0px"><span class="s1"><b></b></span><br></h1>
-<h1 dir="rtl" style="margin: 0.0px 0.0px 16.1px 0.0px; font: 24.0px 'Arial Hebrew'; color: #1a1a1a; -webkit-text-stroke: #1a1a1a"><span class="s1"><b><span class="Apple-converted-space">      </span>try {</b></span></h1>
-<h1 dir="rtl" style="margin: 0.0px 0.0px 16.1px 0.0px; font: 24.0px 'Arial Hebrew'; color: #1a1a1a; -webkit-text-stroke: #1a1a1a"><span class="s1"><b><span class="Apple-converted-space">        </span>const res = await fetch(API_URL, {</b></span></h1>
-<h1 dir="rtl" style="margin: 0.0px 0.0px 16.1px 0.0px; font: 24.0px 'Arial Hebrew'; color: #1a1a1a; -webkit-text-stroke: #1a1a1a"><span class="s1"><b><span class="Apple-converted-space">          </span>method: 'POST',</b></span></h1>
-<h1 dir="rtl" style="margin: 0.0px 0.0px 16.1px 0.0px; font: 24.0px 'Arial Hebrew'; color: #1a1a1a; -webkit-text-stroke: #1a1a1a"><span class="s1"><b><span class="Apple-converted-space">          </span>headers: { 'Content-Type': 'text/plain;charset=utf-8' },</b></span></h1>
-<h1 dir="rtl" style="margin: 0.0px 0.0px 16.1px 0.0px; font: 24.0px 'Arial Hebrew'; color: #1a1a1a; -webkit-text-stroke: #1a1a1a"><span class="s1"><b><span class="Apple-converted-space">          </span>body: JSON.stringify({ guestName, guestNote, picks })</b></span></h1>
-<h1 dir="rtl" style="margin: 0.0px 0.0px 16.1px 0.0px; font: 24.0px 'Arial Hebrew'; color: #1a1a1a; -webkit-text-stroke: #1a1a1a"><span class="s1"><b><span class="Apple-converted-space">        </span>});</b></span></h1>
-<h1 dir="rtl" style="margin: 0.0px 0.0px 16.1px 0.0px; font: 24.0px 'Arial Hebrew'; color: #1a1a1a; -webkit-text-stroke: #1a1a1a"><span class="s1"><b><span class="Apple-converted-space">        </span>const data = await res.json();</b></span></h1>
-<h1 dir="rtl" style="margin: 0.0px 0.0px 16.1px 0.0px; font: 24.0px 'Arial Hebrew'; color: #1a1a1a; -webkit-text-stroke: #1a1a1a"><span class="s1"><b><span class="Apple-converted-space">        </span>if (!data.ok) {</b></span></h1>
-<h1 dir="rtl" style="margin: 0.0px 0.0px 16.1px 0.0px; font: 24.0px 'Arial Hebrew'; color: #1a1a1a; -webkit-text-stroke: #1a1a1a"><span class="s1"><b><span class="Apple-converted-space">          </span>alert(data.error || 'אירעה שגיאה.');</b></span></h1>
-<h1 dir="rtl" style="margin: 0.0px 0.0px 16.1px 0.0px; font: 24.0px 'Arial Hebrew'; color: #1a1a1a; -webkit-text-stroke: #1a1a1a"><span class="s1"><b><span class="Apple-converted-space">          </span>await loadItems();</b></span></h1>
-<h1 dir="rtl" style="margin: 0.0px 0.0px 16.1px 0.0px; font: 24.0px 'Arial Hebrew'; color: #1a1a1a; -webkit-text-stroke: #1a1a1a"><span class="s1"><b><span class="Apple-converted-space">          </span>return;</b></span></h1>
-<h1 dir="rtl" style="margin: 0.0px 0.0px 16.1px 0.0px; font: 24.0px 'Arial Hebrew'; color: #1a1a1a; -webkit-text-stroke: #1a1a1a"><span class="s1"><b><span class="Apple-converted-space">        </span>}</b></span></h1>
-<h1 dir="rtl" style="margin: 0.0px 0.0px 16.1px 0.0px; font: 24.0px 'Arial Hebrew'; color: #1a1a1a; -webkit-text-stroke: #1a1a1a"><span class="s1"><b><span class="Apple-converted-space">        </span>showModal(data);</b></span></h1>
-<h1 dir="rtl" style="margin: 0.0px 0.0px 16.1px 0.0px; font: 24.0px 'Arial Hebrew'; color: #1a1a1a; -webkit-text-stroke: #1a1a1a"><span class="s1"><b><span class="Apple-converted-space">        </span>await loadItems();</b></span></h1>
-<h1 dir="rtl" style="margin: 0.0px 0.0px 16.1px 0.0px; font: 24.0px 'Arial Hebrew'; color: #1a1a1a; -webkit-text-stroke: #1a1a1a"><span class="s1"><b><span class="Apple-converted-space">      </span>} finally {</b></span></h1>
-<h1 dir="rtl" style="margin: 0.0px 0.0px 16.1px 0.0px; font: 24.0px 'Arial Hebrew'; color: #1a1a1a; -webkit-text-stroke: #1a1a1a"><span class="s1"><b><span class="Apple-converted-space">        </span>btn.disabled = false;</b></span></h1>
-<h1 dir="rtl" style="margin: 0.0px 0.0px 16.1px 0.0px; font: 24.0px 'Arial Hebrew'; color: #1a1a1a; -webkit-text-stroke: #1a1a1a"><span class="s1"><b><span class="Apple-converted-space">      </span>}</b></span></h1>
-<h1 dir="rtl" style="margin: 0.0px 0.0px 16.1px 0.0px; font: 24.0px 'Arial Hebrew'; color: #1a1a1a; -webkit-text-stroke: #1a1a1a"><span class="s1"><b><span class="Apple-converted-space">    </span>}</b></span></h1>
-<h1 dir="rtl" style="margin: 0.0px 0.0px 16.1px 0.0px; font: 24.0px 'Arial Hebrew'; color: #1a1a1a; -webkit-text-stroke: #1a1a1a; min-height: 29.0px"><span class="s1"><b></b></span><br></h1>
-<h1 dir="rtl" style="margin: 0.0px 0.0px 16.1px 0.0px; font: 24.0px 'Arial Hebrew'; color: #1a1a1a; -webkit-text-stroke: #1a1a1a"><span class="s1"><b><span class="Apple-converted-space">    </span>function showModal(data) {</b></span></h1>
-<h1 dir="rtl" style="margin: 0.0px 0.0px 16.1px 0.0px; font: 24.0px 'Arial Hebrew'; color: #1a1a1a; -webkit-text-stroke: #1a1a1a"><span class="s1"><b><span class="Apple-converted-space">      </span>document.getElementById('modalSummary').textContent = `${data.guestName}, אלה הפריטים שנרשמו על שמך:`;</b></span></h1>
-<h1 dir="rtl" style="margin: 0.0px 0.0px 16.1px 0.0px; font: 24.0px 'Arial Hebrew'; color: #1a1a1a; -webkit-text-stroke: #1a1a1a"><span class="s1"><b><span class="Apple-converted-space">      </span>const ul = document.getElementById('modalList');</b></span></h1>
-<h1 dir="rtl" style="margin: 0.0px 0.0px 16.1px 0.0px; font: 24.0px 'Arial Hebrew'; color: #1a1a1a; -webkit-text-stroke: #1a1a1a"><span class="s1"><b><span class="Apple-converted-space">      </span>ul.innerHTML = data.confirmed.map(c =&gt; `&lt;li&gt;${escapeHtml(c.name)} — כמות: ${c.qty}&lt;/li&gt;`).join('');</b></span></h1>
-<h1 dir="rtl" style="margin: 0.0px 0.0px 16.1px 0.0px; font: 24.0px 'Arial Hebrew'; color: #1a1a1a; -webkit-text-stroke: #1a1a1a"><span class="s1"><b><span class="Apple-converted-space">      </span>document.getElementById('modalBackdrop').style.display = 'flex';</b></span></h1>
-<h1 dir="rtl" style="margin: 0.0px 0.0px 16.1px 0.0px; font: 24.0px 'Arial Hebrew'; color: #1a1a1a; -webkit-text-stroke: #1a1a1a"><span class="s1"><b><span class="Apple-converted-space">    </span>}</b></span></h1>
-<h1 dir="rtl" style="margin: 0.0px 0.0px 16.1px 0.0px; font: 24.0px 'Arial Hebrew'; color: #1a1a1a; -webkit-text-stroke: #1a1a1a; min-height: 29.0px"><span class="s1"><b></b></span><br></h1>
-<h1 dir="rtl" style="margin: 0.0px 0.0px 16.1px 0.0px; font: 24.0px 'Arial Hebrew'; color: #1a1a1a; -webkit-text-stroke: #1a1a1a"><span class="s1"><b><span class="Apple-converted-space">    </span>function closeModal() {</b></span></h1>
-<h1 dir="rtl" style="margin: 0.0px 0.0px 16.1px 0.0px; font: 24.0px 'Arial Hebrew'; color: #1a1a1a; -webkit-text-stroke: #1a1a1a"><span class="s1"><b><span class="Apple-converted-space">      </span>document.getElementById('modalBackdrop').style.display = 'none';</b></span></h1>
-<h1 dir="rtl" style="margin: 0.0px 0.0px 16.1px 0.0px; font: 24.0px 'Arial Hebrew'; color: #1a1a1a; -webkit-text-stroke: #1a1a1a"><span class="s1"><b><span class="Apple-converted-space">    </span>}</b></span></h1>
-<h1 dir="rtl" style="margin: 0.0px 0.0px 16.1px 0.0px; font: 24.0px 'Arial Hebrew'; color: #1a1a1a; -webkit-text-stroke: #1a1a1a; min-height: 29.0px"><span class="s1"><b></b></span><br></h1>
-<h1 dir="rtl" style="margin: 0.0px 0.0px 16.1px 0.0px; font: 24.0px 'Arial Hebrew'; color: #1a1a1a; -webkit-text-stroke: #1a1a1a"><span class="s1"><b><span class="Apple-converted-space">    </span>function escapeHtml(s) {</b></span></h1>
-<h1 dir="rtl" style="margin: 0.0px 0.0px 16.1px 0.0px; font: 24.0px 'Arial Hebrew'; color: #1a1a1a; -webkit-text-stroke: #1a1a1a"><span class="s1"><b><span class="Apple-converted-space">      </span>return String(s).replace(/[&amp;&lt;&gt;"']/g, m =&gt; ({'&amp;':'&amp;amp;','&lt;':'&amp;lt;','&gt;':'&amp;gt;','"':'&amp;quot;',"'":'&amp;#39;'}[m]));</b></span></h1>
-<h1 dir="rtl" style="margin: 0.0px 0.0px 16.1px 0.0px; font: 24.0px 'Arial Hebrew'; color: #1a1a1a; -webkit-text-stroke: #1a1a1a"><span class="s1"><b><span class="Apple-converted-space">    </span>}</b></span></h1>
-<h1 dir="rtl" style="margin: 0.0px 0.0px 16.1px 0.0px; font: 24.0px 'Arial Hebrew'; color: #1a1a1a; -webkit-text-stroke: #1a1a1a"><span class="s1"><b><span class="Apple-converted-space">    </span>function escapeAttr(s) {</b></span></h1>
-<h1 dir="rtl" style="margin: 0.0px 0.0px 16.1px 0.0px; font: 24.0px 'Arial Hebrew'; color: #1a1a1a; -webkit-text-stroke: #1a1a1a"><span class="s1"><b><span class="Apple-converted-space">      </span>return String(s).replace(/"/g, '&amp;quot;');</b></span></h1>
-<h1 dir="rtl" style="margin: 0.0px 0.0px 16.1px 0.0px; font: 24.0px 'Arial Hebrew'; color: #1a1a1a; -webkit-text-stroke: #1a1a1a"><span class="s1"><b><span class="Apple-converted-space">    </span>}</b></span></h1>
-<h1 dir="rtl" style="margin: 0.0px 0.0px 16.1px 0.0px; font: 24.0px 'Arial Hebrew'; color: #1a1a1a; -webkit-text-stroke: #1a1a1a; min-height: 29.0px"><span class="s1"><b></b></span><br></h1>
-<h1 dir="rtl" style="margin: 0.0px 0.0px 16.1px 0.0px; font: 24.0px 'Arial Hebrew'; color: #1a1a1a; -webkit-text-stroke: #1a1a1a"><span class="s1"><b><span class="Apple-converted-space">    </span>loadItems();</b></span></h1>
-<h1 dir="rtl" style="margin: 0.0px 0.0px 16.1px 0.0px; font: 24.0px 'Arial Hebrew'; color: #1a1a1a; -webkit-text-stroke: #1a1a1a"><span class="s1"><b><span class="Apple-converted-space">  </span>&lt;/script&gt;</b></span></h1>
-<h1 dir="rtl" style="margin: 0.0px 0.0px 16.1px 0.0px; font: 24.0px 'Arial Hebrew'; color: #1a1a1a; -webkit-text-stroke: #1a1a1a"><span class="s1"><b>&lt;/body&gt;</b></span></h1>
-<h1 dir="rtl" style="margin: 0.0px 0.0px 16.1px 0.0px; font: 24.0px 'Arial Hebrew'; color: #1a1a1a; -webkit-text-stroke: #1a1a1a"><span class="s1"><b>&lt;/html&gt;</b></span></h1>
+  <h1>רשימת מתנות לקראת הלידה</h1>
+  <p>אפשר לבחור פריט אחד או כמה, ולעדכן כמות מתוך מה שפנוי. שמות הבוחרים לא מוצגים ברשימה.</p>
+
+  <div id="list">טוען רשימה...</div>
+
+  <div class="checkout">
+    <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:10px;">
+      <input id="guestName" type="text" placeholder="השם שלך (חובה)" style="flex:1; min-width:180px; padding:8px; border-radius:8px; border:1px solid #ccc;" />
+      <input id="guestNote" type="text" placeholder="הערה / ברכה (אופציונלי)" style="flex:2; min-width:200px; padding:8px; border-radius:8px; border:1px solid #ccc;" />
+    </div>
+    <button id="confirmBtn" onclick="submitPicks()">אישור בחירה</button>
+  </div>
+
+  <div id="modalBackdrop" class="modal-backdrop">
+    <div class="modal">
+      <h2>תודה רבה!</h2>
+      <p id="modalSummary"></p>
+      <ul id="modalList"></ul>
+      <button onclick="closeModal()">סגירה</button>
+    </div>
+  </div>
+
+  <script>
+    const API_URL = 'שים_כאן_את_כתובת_ה_WEB_APP_המסתיימת_ב_exec';
+    let currentItems = [];
+
+    async function loadItems() {
+      const res = await fetch(API_URL);
+      const data = await res.json();
+      currentItems = data.items || [];
+      render();
+    }
+
+    function render() {
+      const container = document.getElementById('list');
+      container.innerHTML = '';
+
+      for (const item of currentItems) {
+        const isTaken = item.remaining <= 0;
+        const details = [
+          item.brandStore ? `מותג/חנות: ${item.brandStore}` : '',
+          item.color ? `צבע: ${item.color}` : '',
+          item.price !== '' ? `מחיר משוער: ₪${item.price}` : '',
+          item.qtyNeeded > 1 ? `נותרו ${item.remaining} מתוך ${item.qtyNeeded}` : ''
+        ].filter(Boolean).join(' • ');
+
+        const div = document.createElement('div');
+        div.className = `card ${isTaken ? 'taken' : ''}`;
+        div.innerHTML = `
+          <div>
+            <strong>${escapeHtml(item.name)}</strong>
+            ${item.link ? ` <a href="${escapeAttr(item.link)}" target="_blank" rel="noopener">קישור</a>` : ''}
+            <div class="meta">${escapeHtml(details)}</div>
+          </div>
+          <div class="controls">
+            ${isTaken
+              ? `<span class="badge">נבחר</span>`
+              : `
+                <input type="checkbox" id="chk_${item.id}" onchange="toggleQty('${item.id}')" />
+                <label for="chk_${item.id}">כמות:</label>
+                <input type="number" id="qty_${item.id}" min="1" max="${item.remaining}" value="1" disabled />
+              `
+            }
+          </div>
+        `;
+        container.appendChild(div);
+      }
+    }
+
+    function toggleQty(id) {
+      const chk = document.getElementById(`chk_${id}`);
+      const qty = document.getElementById(`qty_${id}`);
+      qty.disabled = !chk.checked;
+    }
+
+    async function submitPicks() {
+      const guestName = document.getElementById('guestName').value.trim();
+      const guestNote = document.getElementById('guestNote').value.trim();
+      const picks = [];
+
+      for (const item of currentItems) {
+        if (item.remaining <= 0) continue;
+        const chk = document.getElementById(`chk_${item.id}`);
+        if (chk && chk.checked) {
+          const qty = Number(document.getElementById(`qty_${item.id}`).value || 1);
+          picks.push({ id: item.id, qty });
+        }
+      }
+
+      if (!guestName) return alert('נא להזין שם.');
+      if (!picks.length) return alert('נא לבחור לפחות פריט אחד.');
+
+      const btn = document.getElementById('confirmBtn');
+      btn.disabled = true;
+
+      try {
+        const res = await fetch(API_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ guestName, guestNote, picks })
+        });
+        const data = await res.json();
+        if (!data.ok) {
+          alert(data.error || 'אירעה שגיאה.');
+          await loadItems();
+          return;
+        }
+        showModal(data);
+        await loadItems();
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    function showModal(data) {
+      document.getElementById('modalSummary').textContent = `${data.guestName}, אלה הפריטים שנרשמו על שמך:`;
+      const ul = document.getElementById('modalList');
+      ul.innerHTML = data.confirmed.map(c => `<li>${escapeHtml(c.name)} — כמות: ${c.qty}</li>`).join('');
+      document.getElementById('modalBackdrop').style.display = 'flex';
+    }
+
+    function closeModal() {
+      document.getElementById('modalBackdrop').style.display = 'none';
+    }
+
+    function escapeHtml(s) {
+      return String(s).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+    }
+    function escapeAttr(s) {
+      return String(s).replace(/"/g, '&quot;');
+    }
+
+    loadItems();
+  </script>
 </body>
 </html>
