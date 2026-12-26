@@ -3,39 +3,262 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>רשימת מתנות ללידה</title>
+  <title>רשימת מתנות ללידה — זהר ורביד</title>
   <style>
-    body { font-family: system-ui, -apple-system, sans-serif; max-width: 780px; margin: 24px auto; padding: 0 16px; background: #faf9f7; color: #222; }
-    .card { background: #fff; border: 1px solid #e6e2dc; border-radius: 12px; padding: 14px 16px; margin-bottom: 12px; display: flex; gap: 12px; justify-content: space-between; align-items: center; }
-    .card.taken { opacity: 0.55; background: #f3f2ef; }
-    .meta { font-size: 0.9rem; color: #555; margin-top: 4px; }
-    .badge { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 0.8rem; background: #eceae5; }
-    .controls { display: flex; align-items: center; gap: 8px; }
-    input[type="number"] { width: 64px; padding: 6px; border-radius: 8px; border: 1px solid #ccc; }
-    .checkout { position: sticky; bottom: 12px; background: #fff; border: 1px solid #d8d2c7; border-radius: 14px; padding: 14px; box-shadow: 0 8px 24px rgba(0,0,0,0.08); }
-    button { background: #1f4d3a; color: #fff; border: 0; border-radius: 10px; padding: 10px 18px; font-size: 1rem; cursor: pointer; }
-    button:disabled { opacity: 0.5; cursor: not-allowed; }
-    .modal-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.45); display: none; align-items: center; justify-content: center; padding: 16px; }
-    .modal { background: #fff; border-radius: 14px; max-width: 460px; width: 100%; padding: 20px; }
+    :root {
+      --bg: #fbf8f3;
+      --surface: #ffffff;
+      --surface-muted: #f4f0e8;
+      --ink: #252b27;
+      --muted: #626b65;
+      --sage: #2f5d4b;
+      --sage-dark: #224638;
+      --gold: #c69c53;
+      --border: #e9e1d3;
+      --shadow: 0 10px 30px rgba(47, 93, 75, 0.07);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 28px 16px 150px;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 12% 8%, rgba(198, 156, 83, 0.14), transparent 36%),
+        radial-gradient(circle at 88% 14%, rgba(47, 93, 75, 0.10), transparent 38%),
+        var(--bg);
+      line-height: 1.55;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #fffdf9 0%, #f5efe4 100%);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 26px 24px;
+      margin-bottom: 22px;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::after {
+      content: "✦";
+      position: absolute;
+      top: 16px;
+      left: 20px;
+      font-size: 1.3rem;
+      color: var(--gold);
+      opacity: 0.75;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(198, 156, 83, 0.16);
+      color: #7d5b1e;
+      border: 1px solid rgba(198, 156, 83, 0.35);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      margin: 0 0 10px;
+      font-size: 1.85rem;
+      letter-spacing: -0.02em;
+      color: var(--sage-dark);
+    }
+
+    .hero p {
+      margin: 0 0 12px;
+      color: var(--muted);
+    }
+
+    .signoff {
+      margin: 0;
+      font-weight: 600;
+      color: var(--sage);
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px 18px;
+      margin-bottom: 12px;
+      display: flex;
+      gap: 16px;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 4px 14px rgba(37, 43, 39, 0.04);
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+
+    .card:hover:not(.taken) {
+      transform: translateY(-1px);
+      border-color: rgba(198, 156, 83, 0.65);
+    }
+
+    .card.taken {
+      opacity: 0.62;
+      background: var(--surface-muted);
+      box-shadow: none;
+    }
+
+    .item-title {
+      font-size: 1.06rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .item-link {
+      display: inline-block;
+      margin-top: 4px;
+      font-size: 0.9rem;
+      color: var(--sage);
+      text-decoration: none;
+      border-bottom: 1px dashed rgba(47, 93, 75, 0.45);
+    }
+
+    .item-link:hover {
+      color: var(--sage-dark);
+      border-bottom-style: solid;
+    }
+
+    .meta {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-top: 5px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      background: #e6e2da;
+      color: #565c57;
+      white-space: nowrap;
+    }
+
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    input[type="number"] {
+      width: 68px;
+      padding: 7px 8px;
+      border-radius: 10px;
+      border: 1px solid #d5cec0;
+      background: #fff;
+      font-size: 0.95rem;
+    }
+
+    .checkout {
+      position: fixed;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(800px, calc(100% - 24px));
+      background: rgba(255, 253, 249, 0.96);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 14px 16px;
+      box-shadow: 0 14px 36px rgba(34, 70, 56, 0.14);
+      z-index: 10;
+    }
+
+    .checkout-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .checkout input[type="text"] {
+      padding: 10px 12px;
+      border-radius: 11px;
+      border: 1px solid #d5cec0;
+      background: #fff;
+      font-size: 0.95rem;
+    }
+
+    button {
+      background: linear-gradient(135deg, var(--sage) 0%, var(--sage-dark) 100%);
+      color: #fff;
+      border: 0;
+      border-radius: 12px;
+      padding: 10px 20px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    button:hover:not(:disabled) { filter: brightness(1.05); }
+    button:disabled { opacity: 0.55; cursor: not-allowed; }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(28, 34, 30, 0.5);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 30;
+    }
+
+    .modal {
+      background: #fffdf9;
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      max-width: 470px;
+      width: 100%;
+      padding: 24px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.18);
+    }
+
+    .modal h2 { margin: 0 0 8px; color: var(--sage-dark); }
+
+    @media (max-width: 600px) {
+      .card { flex-direction: column; align-items: stretch; }
+      .controls { justify-content: flex-end; }
+    }
   </style>
 </head>
 <body>
-  <h1>רשימת מתנות לקראת הלידה</h1>
-  <p>אפשר לבחור פריט אחד או כמה, ולעדכן כמות מתוך מה שפנוי. שמות הבוחרים לא מוצגים ברשימה.</p>
+  <header class="hero">
+    <div class="pill">✦ לקראת הבייבי</div>
+    <h1>רשימת מתנות ללידה</h1>
+    <p>אפשר לבחור פריט אחד או כמה, ולעדכן כמות מתוך מה שפנוי. שמות הבוחרים לא יוצגו כאן אלא ישלחו אלינו בפרטי.</p>
+    <p class="signoff">אוהבים,<br />זהר ורביד</p>
+  </header>
 
   <div id="list">טוען רשימה...</div>
 
   <div class="checkout">
-    <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:10px;">
-      <input id="guestName" type="text" placeholder="השם שלך (חובה)" style="flex:1; min-width:180px; padding:8px; border-radius:8px; border:1px solid #ccc;" />
-      <input id="guestNote" type="text" placeholder="הערה / ברכה (אופציונלי)" style="flex:2; min-width:200px; padding:8px; border-radius:8px; border:1px solid #ccc;" />
+    <div class="checkout-row">
+      <input id="guestName" type="text" placeholder="השם שלך (חובה)" style="flex:1; min-width:165px;" />
+      <input id="guestNote" type="text" placeholder="הערה / ברכה (אופציונלי)" style="flex:1.6; min-width:190px;" />
+      <button id="confirmBtn" onclick="submitPicks()">אישור בחירה</button>
     </div>
-    <button id="confirmBtn" onclick="submitPicks()">אישור בחירה</button>
   </div>
 
   <div id="modalBackdrop" class="modal-backdrop">
     <div class="modal">
-      <h2>תודה רבה!</h2>
+      <h2>תודה רבה! ✦</h2>
       <p id="modalSummary"></p>
       <ul id="modalList"></ul>
       <button onclick="closeModal()">סגירה</button>
@@ -43,14 +266,28 @@
   </div>
 
   <script>
-    const API_URL = 'https://script.google.com/macros/s/AKfycbwx7H6XyIZubi09rQ4GDJoFJk8eIcJ5RyUIxH2m2ddsyNW-Q8x63dw7w-jk1108X1dXRQ/exec';
+    const API_URL = 'https://script.google.com/macros/s/AKfycbwx7H6XyIZubi09rQ4GDJoFJk8eIcJ5RyUIxH2m2ddsyNW-Q8x63dw7w-jk1108X1dXRQ/exec;
     let currentItems = [];
 
+    function formatPrice(price) {
+      const raw = String(price ?? '').trim();
+      if (!raw) return '';
+      if (/^\d+(\.\d+)?$/.test(raw)) return `מחיר משוער: ₪${raw}`;
+      return `מחיר משוער: ${raw}`;
+    }
+
     async function loadItems() {
-      const res = await fetch(API_URL);
-      const data = await res.json();
-      currentItems = data.items || [];
-      render();
+      const container = document.getElementById('list');
+      try {
+        const res = await fetch(API_URL, { cache: 'no-store' });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const data = await res.json();
+        currentItems = Array.isArray(data.items) ? data.items : [];
+        render();
+      } catch (err) {
+        console.error(err);
+        container.textContent = 'לא הצלחתי לטעון את הרשימה. נסי לרענן.';
+      }
     }
 
     function render() {
@@ -59,10 +296,11 @@
 
       for (const item of currentItems) {
         const isTaken = item.remaining <= 0;
+        const priceLabel = formatPrice(item.price);
         const details = [
-          item.brandStore ? `מותג/חנות: ${item.brandStore}` : '',
-          item.color ? `צבע: ${item.color}` : '',
-          item.price !== '' ? `מחיר משוער: ₪${item.price}` : '',
+          item.brandStore ? `מותג/חנות: ${String(item.brandStore).trim()}` : '',
+          item.color ? `צבע: ${String(item.color).trim()}` : '',
+          priceLabel,
           item.qtyNeeded > 1 ? `נותרו ${item.remaining} מתוך ${item.qtyNeeded}` : ''
         ].filter(Boolean).join(' • ');
 
@@ -70,9 +308,9 @@
         div.className = `card ${isTaken ? 'taken' : ''}`;
         div.innerHTML = `
           <div>
-            <strong>${escapeHtml(item.name)}</strong>
-            ${item.link ? ` <a href="${escapeAttr(item.link)}" target="_blank" rel="noopener">קישור</a>` : ''}
-            <div class="meta">${escapeHtml(details)}</div>
+            <div class="item-title">${escapeHtml(item.name)}</div>
+            ${item.link ? `<div><a class="item-link" href="${escapeAttr(item.link)}" target="_blank" rel="noopener">לצפייה במוצר</a></div>` : ''}
+            ${details ? `<div class="meta">${escapeHtml(details)}</div>` : ''}
           </div>
           <div class="controls">
             ${isTaken
@@ -118,6 +356,7 @@
       try {
         const res = await fetch(API_URL, {
           method: 'POST',
+          redirect: 'follow',
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
           body: JSON.stringify({ guestName, guestNote, picks })
         });
@@ -129,6 +368,9 @@
         }
         showModal(data);
         await loadItems();
+      } catch (err) {
+        console.error(err);
+        alert('לא הצלחתי לשמור את הבחירה. נסי שוב.');
       } finally {
         btn.disabled = false;
       }
