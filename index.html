@@ -44,16 +44,6 @@
       overflow: hidden;
     }
 
-    .hero::after {
-      content: "✦";
-      position: absolute;
-      top: 16px;
-      left: 20px;
-      font-size: 1.3rem;
-      color: var(--gold);
-      opacity: 0.75;
-    }
-
     .pill {
       display: inline-flex;
       align-items: center;
@@ -76,12 +66,12 @@
     }
 
     .hero p {
-      margin: 0 0 12px;
+      margin: 0 0 8px;
       color: var(--muted);
     }
 
     .signoff {
-      margin: 0;
+      margin: 12px 0 0;
       font-weight: 600;
       color: var(--sage);
     }
@@ -240,10 +230,10 @@
 </head>
 <body>
   <header class="hero">
-    <div class="pill">✦ לקראת הבייבי</div>
+    <div class="pill">לקראת הבייבי</div>
     <h1>רשימת מתנות ללידה</h1>
     <p>אפשר לבחור פריט אחד או כמה, ולעדכן כמות מתוך מה שפנוי.</p>
-    <p>שמות הבוחרים לא יוצגו כאן אלא ישלחו אלינו בפרטי.</p>
+    <p>שמות הבוחרים לא יוצגו כאן אלא יישלחו אלינו בפרטי.</p>
     <p class="signoff">אוהבים,<br />זהר ורביד</p>
   </header>
 
@@ -259,7 +249,7 @@
 
   <div id="modalBackdrop" class="modal-backdrop">
     <div class="modal">
-      <h2>תודה רבה! ✦</h2>
+      <h2>תודה רבה!</h2>
       <p id="modalSummary"></p>
       <ul id="modalList"></ul>
       <button onclick="closeModal()">סגירה</button>
