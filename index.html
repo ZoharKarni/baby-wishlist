@@ -486,12 +486,21 @@
 function addCustomItem() {
       const nameInput = document.getElementById('customName');
       const qtyInput = document.getElementById('customQty');
+      const amtInput = document.getElementById('customAmt');
+      const cashInput = document.getElementById('customCash');
+
       const name = nameInput.value.trim();
       const qty = Math.max(1, Math.floor(Number(qtyInput.value || 1)));
+      const amount = amtInput.value.trim() ? Number(amtInput.value) : null;
+      const cashTransfer = cashInput.checked;
+
       if (!name) return alert('נא להזין שם מתנה.');
-      customItems.push({ name, qty });
+      customItems.push({ name, qty, amount, cashTransfer });
+
       nameInput.value = '';
       qtyInput.value = '1';
+      amtInput.value = '';
+      cashInput.checked = false;
       renderCustomChips();
     }
 
@@ -502,12 +511,19 @@ function addCustomItem() {
 
     function renderCustomChips() {
       const el = document.getElementById('customChips');
-      el.innerHTML = customItems.map((c, i) => `
-        <span class="custom-chip">
-          ${escapeHtml(c.name)} ×${c.qty}
-          <button type="button" onclick="removeCustomItem(${i})" aria-label="הסרה">×</button>
-        </span>
-      `).join('');
+      el.innerHTML = customItems.map((c, i) => {
+        const extra = [
+          `×${c.qty}`,
+          c.cashTransfer ? 'העברת כסף' : '',
+          c.amount ? `₪${c.amount}` : ''
+        ].filter(Boolean).join(' • ');
+        return `
+          <span class="custom-chip">
+            ${escapeHtml(c.name)} (${escapeHtml(extra)})
+            <button type="button" onclick="removeCustomItem(${i})" aria-label="הסרה">×</button>
+          </span>
+        `;
+      }).join('');
     }
 
     async function submitPicks() {
@@ -516,9 +532,16 @@ function addCustomItem() {
       const guestNote = document.getElementById('guestNote').value.trim();
 
       const picks = [];
-      for (const [id, qty] of savedSelections.entries()) {
+      for (const [id, sel] of savedSelections.entries()) {
         const item = currentItems.find(i => i.id === id);
-        if (item && item.remaining > 0) picks.push({ id, qty });
+        if (item && item.remaining > 0) {
+          picks.push({
+            id,
+            qty: sel.qty,
+            cashTransfer: sel.cashTransfer,
+            amount: sel.amount ? Number(sel.amount) : null
+          });
+        }
       }
 
       if (!guestName) return alert('נא להזין שם.');
@@ -556,7 +579,13 @@ function addCustomItem() {
     function showModal(data) {
       document.getElementById('modalSummary').textContent = `${data.guestName}, אלה הפריטים שנרשמו על שמך:`;
       const ul = document.getElementById('modalList');
-      ul.innerHTML = data.confirmed.map(c => `<li>${escapeHtml(c.name)} — כמות: ${c.qty}</li>`).join('');
+      ul.innerHTML = data.confirmed.map(c => {
+        const parts = [];
+        if (c.qty) parts.push(`כמות: ${c.qty}`);
+        if (c.cashTransfer) parts.push('העברת כסף');
+        if (c.amount) parts.push(`סכום: ₪${c.amount}`);
+        return `<li>${escapeHtml(c.name)}${parts.length ? ` — ${parts.join(' • ')}` : ''}</li>`;
+      }).join('');
       document.getElementById('modalBackdrop').style.display = 'flex';
     }
 
