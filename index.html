@@ -18,7 +18,7 @@
       --shadow: 0 10px 30px rgba(47, 93, 75, 0.07);
     }
 
-    * { box-sizing: border-box; }
+    *, *::before, *::after { box-sizing: border-box; }
 
     body {
       font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -483,5 +483,95 @@
       }
     }
 
-    function addCustomItem() {
-      const nameInput = document.getElementBy
+function addCustomItem() {
+      const nameInput = document.getElementById('customName');
+      const qtyInput = document.getElementById('customQty');
+      const name = nameInput.value.trim();
+      const qty = Math.max(1, Math.floor(Number(qtyInput.value || 1)));
+      if (!name) return alert('נא להזין שם מתנה.');
+      customItems.push({ name, qty });
+      nameInput.value = '';
+      qtyInput.value = '1';
+      renderCustomChips();
+    }
+
+    function removeCustomItem(index) {
+      customItems.splice(index, 1);
+      renderCustomChips();
+    }
+
+    function renderCustomChips() {
+      const el = document.getElementById('customChips');
+      el.innerHTML = customItems.map((c, i) => `
+        <span class="custom-chip">
+          ${escapeHtml(c.name)} ×${c.qty}
+          <button type="button" onclick="removeCustomItem(${i})" aria-label="הסרה">×</button>
+        </span>
+      `).join('');
+    }
+
+    async function submitPicks() {
+      snapshotCurrentSelections();
+      const guestName = document.getElementById('guestName').value.trim();
+      const guestNote = document.getElementById('guestNote').value.trim();
+
+      const picks = [];
+      for (const [id, qty] of savedSelections.entries()) {
+        const item = currentItems.find(i => i.id === id);
+        if (item && item.remaining > 0) picks.push({ id, qty });
+      }
+
+      if (!guestName) return alert('נא להזין שם.');
+      if (!picks.length && !customItems.length) return alert('נא לבחור לפחות פריט אחד או להוסיף מתנה חופשית.');
+
+      const btn = document.getElementById('confirmBtn');
+      btn.disabled = true;
+
+      try {
+        const res = await fetch(API_URL, {
+          method: 'POST',
+          redirect: 'follow',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ guestName, guestNote, picks, customItems })
+        });
+        const data = await res.json();
+        if (!data.ok) {
+          alert(data.error || 'אירעה שגיאה.');
+          await loadItems();
+          return;
+        }
+        savedSelections.clear();
+        customItems = [];
+        renderCustomChips();
+        showModal(data);
+        await loadItems();
+      } catch (err) {
+        console.error(err);
+        alert('לא הצלחתי לשמור את הבחירה. נסי שוב.');
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    function showModal(data) {
+      document.getElementById('modalSummary').textContent = `${data.guestName}, אלה הפריטים שנרשמו על שמך:`;
+      const ul = document.getElementById('modalList');
+      ul.innerHTML = data.confirmed.map(c => `<li>${escapeHtml(c.name)} — כמות: ${c.qty}</li>`).join('');
+      document.getElementById('modalBackdrop').style.display = 'flex';
+    }
+
+    function closeModal() {
+      document.getElementById('modalBackdrop').style.display = 'none';
+    }
+
+    function escapeHtml(s) {
+      return String(s).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+    }
+    function escapeAttr(s) {
+      return String(s).replace(/"/g, '&quot;');
+    }
+
+    loadItems();
+  </script>
+</body>
+</html>
