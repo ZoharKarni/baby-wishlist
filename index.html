@@ -405,10 +405,25 @@
       const qty = document.getElementById(`qty_${id}`);
       const cash = document.getElementById(`cash_${id}`);
       const amt = document.getElementById(`amt_${id}`);
-      const enabled = chk.checked;
-      qty.disabled = !enabled;
-      cash.disabled = !enabled;
-      amt.disabled = !enabled;
+    
+      qty.disabled = !chk.checked;
+      if (!chk.checked) {
+        cash.checked = false;
+        amt.value = '';
+      }
+      snapshotCurrentSelections();
+    }
+
+    function onMoneyChange(id) {
+      const chk = document.getElementById(`chk_${id}`);
+      const qty = document.getElementById(`qty_${id}`);
+      const cash = document.getElementById(`cash_${id}`);
+      const amt = document.getElementById(`amt_${id}`);
+    
+      if (cash.checked || amt.value.trim() !== '') {
+        chk.checked = true;
+        qty.disabled = false;
+      }
       snapshotCurrentSelections();
     }
 
@@ -468,10 +483,10 @@
                   </div>
                   <div class="controls-extra">
                     <label class="cash-label">
-                      <input type="checkbox" id="cash_${item.id}" ${saved.cashTransfer ? 'checked' : ''} ${isChecked ? '' : 'disabled'} onchange="snapshotCurrentSelections()" />
+                      <input type="checkbox" id="cash_${item.id}" ${saved.cashTransfer ? 'checked' : ''} onchange="onMoneyChange('${item.id}')" />
                       העברת כסף
                     </label>
-                    <input type="number" id="amt_${item.id}" class="amt-input" min="1" step="1" placeholder="סכום ₪" value="${escapeAttr(saved.amount)}" ${isChecked ? '' : 'disabled'} oninput="snapshotCurrentSelections()" />
+                    <input type="number" id="amt_${item.id}" class="amt-input" min="1" step="1" placeholder="סכום ₪" value="${escapeAttr(saved.amount)}" oninput="onMoneyChange('${item.id}')" />
                   </div>
                   <div class="split-hint">סכום נרשם כהשתתפות ולא סוגר את הפריט</div>
                 `
