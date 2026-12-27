@@ -136,6 +136,7 @@
       border-bottom: 1px dashed rgba(47, 93, 75, 0.45);
     }
     .meta { font-size: 0.9rem; color: var(--muted); margin-top: 5px; }
+    .split-hint { font-size: 0.8rem; color: var(--muted); margin-top: 2px; }
 
     .badge {
       display: inline-block;
@@ -148,7 +149,36 @@
       white-space: nowrap;
     }
 
-    .controls { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+    .controls {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .controls-main {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .controls-extra {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .cash-label {
+      font-size: 0.84rem;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      cursor: pointer;
+    }
 
     input[type="number"], input[type="text"] {
       padding: 8px 11px;
@@ -158,6 +188,7 @@
       font-size: 0.95rem;
     }
     input[type="number"] { width: 68px; }
+    input.amt-input { width: 88px; font-size: 0.85rem; padding: 5px 7px; }
 
     .custom-box {
       background: #fffdf9;
@@ -172,6 +203,7 @@
       gap: 8px;
       flex-wrap: wrap;
       margin-top: 10px;
+      align-items: center;
     }
 
     .custom-chip {
@@ -251,7 +283,7 @@
 
     @media (max-width: 600px) {
       .card { flex-direction: column; align-items: stretch; }
-      .controls { justify-content: flex-end; }
+      .controls, .controls-extra { align-items: flex-end; justify-content: flex-end; }
     }
   </style>
 </head>
@@ -270,8 +302,13 @@
   <section class="custom-box">
     <strong>יש לכם רעיון למתנה שלא מופיעה ברשימה?</strong>
     <div class="custom-row">
-      <input id="customName" type="text" placeholder="למשל: שובר לחנות" style="flex:1; min-width:200px;" />
+      <input id="customName" type="text" placeholder="למשל: שמיכה סרוגה / שובר לחנות" style="flex:1; min-width:190px;" />
       <input id="customQty" type="number" min="1" value="1" title="כמות" />
+      <input id="customAmt" type="number" min="1" step="1" placeholder="סכום ₪" class="amt-input" />
+      <label class="cash-label">
+        <input id="customCash" type="checkbox" />
+        העברת כסף
+      </label>
       <button type="button" class="secondary" onclick="addCustomItem()">הוספה לבחירה</button>
     </div>
     <div id="customChips"></div>
@@ -301,7 +338,7 @@
     let currentItems = [];
     let selectedCategory = 'הכל';
     let customItems = [];
-    const savedSelections = new Map(); // id -> qty
+    const savedSelections = new Map(); // id -> { qty, cashTransfer, amount }
 
     function colorForCategory(cat) {
       let hash = 0;
@@ -351,15 +388,28 @@
     function snapshotCurrentSelections() {
       for (const item of currentItems) {
         const chk = document.getElementById(`chk_${item.id}`);
-        const qtyEl = document.getElementById(`qty_${item.id}`);
-        if (chk && qtyEl) {
-          if (chk.checked) {
-            savedSelections.set(item.id, Math.min(item.remaining, Math.max(1, Number(qtyEl.value || 1))));
-          } else {
-            savedSelections.delete(item.id);
-          }
+        if (!chk) continue;
+        if (chk.checked) {
+          const qty = Math.min(item.remaining, Math.max(1, Number(document.getElementById(`qty_${item.id}`).value || 1)));
+          const cashTransfer = document.getElementById(`cash_${item.id}`).checked;
+          const amount = document.getElementById(`amt_${item.id}`).value.trim();
+          savedSelections.set(item.id, { qty, cashTransfer, amount });
+        } else {
+          savedSelections.delete(item.id);
         }
       }
+    }
+
+    function toggleItem(id) {
+      const chk = document.getElementById(`chk_${id}`);
+      const qty = document.getElementById(`qty_${id}`);
+      const cash = document.getElementById(`cash_${id}`);
+      const amt = document.getElementById(`amt_${id}`);
+      const enabled = chk.checked;
+      qty.disabled = !enabled;
+      cash.disabled = !enabled;
+      amt.disabled = !enabled;
+      snapshotCurrentSelections();
     }
 
     function render() {
@@ -388,9 +438,8 @@
 
         for (const item of items) {
           const isTaken = item.remaining <= 0;
-          const prevQty = savedSelections.get(item.id);
-          const isChecked = !isTaken && prevQty != null;
-          const qtyVal = prevQty ?? 1;
+          const isChecked = !isTaken && savedSelections.has(item.id);
+          const saved = savedSelections.get(item.id) || { qty: 1, cashTransfer: false, amount: '' };
 
           const details = [
             item.brandStore ? `מותג/חנות: ${String(item.brandStore).trim()}` : '',
@@ -412,9 +461,19 @@
               ${isTaken
                 ? `<span class="badge">נבחר</span>`
                 : `
-                  <input type="checkbox" id="chk_${item.id}" ${isChecked ? 'checked' : ''} onchange="toggleQty('${item.id}')" />
-                  <label for="chk_${item.id}">כמות:</label>
-                  <input type="number" id="qty_${item.id}" min="1" max="${item.remaining}" value="${qtyVal}" ${isChecked ? '' : 'disabled'} />
+                  <div class="controls-main">
+                    <input type="checkbox" id="chk_${item.id}" ${isChecked ? 'checked' : ''} onchange="toggleItem('${item.id}')" />
+                    <label for="chk_${item.id}">כמות:</label>
+                    <input type="number" id="qty_${item.id}" min="1" max="${item.remaining}" value="${saved.qty}" ${isChecked ? '' : 'disabled'} onchange="snapshotCurrentSelections()" />
+                  </div>
+                  <div class="controls-extra">
+                    <label class="cash-label">
+                      <input type="checkbox" id="cash_${item.id}" ${saved.cashTransfer ? 'checked' : ''} ${isChecked ? '' : 'disabled'} onchange="snapshotCurrentSelections()" />
+                      העברת כסף
+                    </label>
+                    <input type="number" id="amt_${item.id}" class="amt-input" min="1" step="1" placeholder="סכום ₪" value="${escapeAttr(saved.amount)}" ${isChecked ? '' : 'disabled'} oninput="snapshotCurrentSelections()" />
+                  </div>
+                  <div class="split-hint">סכום נרשם כהשתתפות ולא סוגר את הפריט</div>
                 `
               }
             </div>
@@ -424,106 +483,5 @@
       }
     }
 
-    function toggleQty(id) {
-      const chk = document.getElementById(`chk_${id}`);
-      const qty = document.getElementById(`qty_${id}`);
-      qty.disabled = !chk.checked;
-      if (chk.checked) {
-        savedSelections.set(id, Number(qty.value || 1));
-      } else {
-        savedSelections.delete(id);
-      }
-    }
-
     function addCustomItem() {
-      const nameInput = document.getElementById('customName');
-      const qtyInput = document.getElementById('customQty');
-      const name = nameInput.value.trim();
-      const qty = Math.max(1, Math.floor(Number(qtyInput.value || 1)));
-      if (!name) return alert('נא להזין שם מתנה.');
-      customItems.push({ name, qty });
-      nameInput.value = '';
-      qtyInput.value = '1';
-      renderCustomChips();
-    }
-
-    function removeCustomItem(index) {
-      customItems.splice(index, 1);
-      renderCustomChips();
-    }
-
-    function renderCustomChips() {
-      const el = document.getElementById('customChips');
-      el.innerHTML = customItems.map((c, i) => `
-        <span class="custom-chip">
-          ${escapeHtml(c.name)} ×${c.qty}
-          <button type="button" onclick="removeCustomItem(${i})" aria-label="הסרה">×</button>
-        </span>
-      `).join('');
-    }
-
-    async function submitPicks() {
-      snapshotCurrentSelections();
-      const guestName = document.getElementById('guestName').value.trim();
-      const guestNote = document.getElementById('guestNote').value.trim();
-
-      const picks = [];
-      for (const [id, qty] of savedSelections.entries()) {
-        const item = currentItems.find(i => i.id === id);
-        if (item && item.remaining > 0) picks.push({ id, qty });
-      }
-
-      if (!guestName) return alert('נא להזין שם.');
-      if (!picks.length && !customItems.length) return alert('נא לבחור לפחות פריט אחד או להוסיף מתנה חופשית.');
-
-      const btn = document.getElementById('confirmBtn');
-      btn.disabled = true;
-
-      try {
-        const res = await fetch(API_URL, {
-          method: 'POST',
-          redirect: 'follow',
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({ guestName, guestNote, picks, customItems })
-        });
-        const data = await res.json();
-        if (!data.ok) {
-          alert(data.error || 'אירעה שגיאה.');
-          await loadItems();
-          return;
-        }
-        savedSelections.clear();
-        customItems = [];
-        renderCustomChips();
-        showModal(data);
-        await loadItems();
-      } catch (err) {
-        console.error(err);
-        alert('לא הצלחתי לשמור את הבחירה. נסי שוב.');
-      } finally {
-        btn.disabled = false;
-      }
-    }
-
-    function showModal(data) {
-      document.getElementById('modalSummary').textContent = `${data.guestName}, אלה הפריטים שנרשמו על שמך:`;
-      const ul = document.getElementById('modalList');
-      ul.innerHTML = data.confirmed.map(c => `<li>${escapeHtml(c.name)} — כמות: ${c.qty}</li>`).join('');
-      document.getElementById('modalBackdrop').style.display = 'flex';
-    }
-
-    function closeModal() {
-      document.getElementById('modalBackdrop').style.display = 'none';
-    }
-
-    function escapeHtml(s) {
-      return String(s).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
-    }
-    function escapeAttr(s) {
-      return String(s).replace(/"/g, '&quot;');
-    }
-
-    loadItems();
-  </script>
-</body>
-</html>
+      const nameInput = document.getElementBy
