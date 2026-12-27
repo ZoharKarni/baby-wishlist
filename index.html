@@ -420,10 +420,16 @@
       const cash = document.getElementById(`cash_${id}`);
       const amt = document.getElementById(`amt_${id}`);
     
-      if (cash.checked || amt.value.trim() !== '') {
+      const hasMoneyIntent = cash.checked || amt.value.trim() !== '';
+    
+      if (hasMoneyIntent) {
         chk.checked = true;
         qty.disabled = false;
+      } else {
+        chk.checked = false;
+        qty.disabled = true;
       }
+    
       snapshotCurrentSelections();
     }
 
